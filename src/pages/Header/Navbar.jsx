@@ -123,7 +123,7 @@ const Navbar = () => {
             />
             <button
               onClick={handleSignOut}
-              className="bg-[#935EEF] hover:bg-indigo-700 text-white px-4 py-2 rounded-md"
+              className="bg-[#935EEF] cursor-pointer hover:bg-[#a884e7] text-white px-4 py-2 rounded-md"
             >
               SignOut
             </button>
