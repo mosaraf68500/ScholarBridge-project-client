@@ -19,20 +19,23 @@ const Navbar = () => {
 
   const links = (
     <>
-       <li>
-              <NavLink to="/">Home</NavLink>
-            </li>
-            <li>
-              <NavLink to="/">All Scholarship</NavLink>
-            </li>
-            <li>
-              <NavLink to="/">User Dashboard</NavLink>
-            </li>
-            <li>
-              <NavLink to="/">Admin Dashboard</NavLink>
-            </li>
+      <li>
+        <NavLink to="/">Home</NavLink>
+      </li>
+      <li>
+        <NavLink to="/allScholarship">All Scholarship</NavLink>
+      </li>
 
-      
+      {user && (
+        <>
+          <li>
+            <NavLink to="/userdeshboard">User Dashboard</NavLink>
+          </li>
+          <li>
+            <NavLink to="/admindashboard">Admin Dashboard</NavLink>
+          </li>
+        </>
+      )}
     </>
   );
 
@@ -67,10 +70,13 @@ const Navbar = () => {
 
         {/* Logo */}
         <div className="flex justify-center items-center gap-2">
-            <GraduationCap  size={18} lg:size={28} className="h-8 w-8 text-primary" />
+          <GraduationCap
+            size={18}
+            lg:size={28}
+            className="h-8 w-8 text-primary"
+          />
           <Link to="/" className="text-md lg:text-xl text-gray-700 font-bold ">
-           
-        ScholarBridge
+            ScholarBridge
           </Link>
         </div>
       </div>
