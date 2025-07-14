@@ -1,0 +1,59 @@
+import React, { useEffect, useState } from "react";
+import { AuthContex } from "./AuthContex";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, ProviderId, signInWithEmailAndPassword, signInWithPopup, signOut } from "firebase/auth";
+import { auth } from "../firebase/firebase.config";
+const provider = new GoogleAuthProvider();
+
+const AuthProvider = ({ children }) => {
+  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(null);
+//   const [tutorial , setTutorials]=useState([])
+
+  // createuser
+
+  const createUser = (email, password) => {
+    setLoading(true);
+    return createUserWithEmailAndPassword(auth, email, password);
+  };
+
+  // signIn
+  const SingInUser = (email, password) => {
+    setLoading(true);
+    return signInWithEmailAndPassword(auth, email, password);
+  };
+
+  const signOutUser = () => {
+    setLoading(true);
+    return signOut(auth);
+  };
+
+  const SignInWithGoogle = () => {
+    setLoading(true);
+    return signInWithPopup(auth, provider);
+  };
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+
+      setLoading(false);
+
+      
+      console.log("current user in state", currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  const AuthInfo = {
+    loading,
+    user,
+    SignInWithGoogle,
+    signOutUser,
+    createUser,
+    SingInUser,
+  };
+
+  return <AuthContex value={AuthInfo}>{children}</AuthContex>;
+};
+
+export default AuthProvider;

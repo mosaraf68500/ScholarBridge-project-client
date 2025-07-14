@@ -1,15 +1,32 @@
 import { createBrowserRouter } from "react-router";
 import Root from "../Layouts/Root/Root";
 import Home from "../pages/HomePage/Home/Home";
+import Register from "../authentication/Register";
+import Login from "../authentication/Login";
+import Header from "../pages/Header/Header";
 
-export const router=createBrowserRouter([
-{
-    path:"/",
-    Component:Root,
-    children:[
-        {
-            index:true, Component:Home
-        }
-    ]
-}
-])
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    Component: Root,
+    children: [
+      {
+        index: true,
+        Component: Home,
+      },
+      {
+        path: "header",
+        Component: Header,
+      },
+
+      {
+        path: "register",
+        Component: Register,
+      },
+      {
+        path: "login",
+        Component: Login,
+      },
+    ],
+  },
+]);
