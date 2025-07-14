@@ -9,9 +9,9 @@ const TopNavbar = () => {
       <div className="flex flex-col md:flex-row justify-between items-center gap-2 md:gap-0">
         {/* Welcome Text - Only for md and up */}
         <div className="hidden md:flex items-center gap-2 text-sm">
-          <IoIosStar className="text-[#1EC28E]" />
+          <IoIosStar className="text-[#935EEF]" />
           <span>
-            Welcome to <span className="text-[#1EC28E]">ScholarBridge</span> - Your Gateway to Global Education Opportunities.
+            Welcome to <span className="text-[#935EEF]">ScholarBridge</span> - Your Gateway to Global Education Opportunities.
 
 
             
@@ -22,16 +22,16 @@ const TopNavbar = () => {
         <div className="flex gap-6 text-sm">
           <Link
             to="/login"
-            className="flex items-center gap-2 hover:text-[#1EC28E] transition"
+            className="flex items-center gap-2 hover:text-[#935EEF] transition"
           >
-            <FaRegArrowAltCircleRight size={16} className="text-[#1EC28E]" />
+            <FaRegArrowAltCircleRight size={16} className="text-[#935EEF]" />
             Login
           </Link>
           <Link
             to="/register"
-            className="flex items-center gap-2 hover:text-[#1EC28E] transition"
+            className="flex items-center gap-2 hover:text-[#935EEF] transition"
           >
-            <FaUserPlus size={16} className="text-[#1EC28E]" />
+            <FaUserPlus size={16} className="text-[#935EEF]" />
             Register
           </Link>
         </div>

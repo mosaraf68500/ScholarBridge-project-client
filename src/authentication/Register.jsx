@@ -2,15 +2,18 @@ import React, { useContext, useState } from "react";
 import rigistetionLottie from "../assets/lottie/registerLottie.json";
 import Lottie from "lottie-react";
 import { GiOpenBook } from "react-icons/gi";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContex } from "../Contex/AuthContex";
 import Swal from "sweetalert2";
 import SocialLogin from "./SocialLogin";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { GraduationCap } from "lucide-react";
 
 const Register = () => {
   const { createUser } = useContext(AuthContex);
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+    const location=useLocation();
 
   const handeRegistetionForm = (e) => {
     e.preventDefault();
@@ -23,6 +26,7 @@ const Register = () => {
 
     createUser(email, password)
       .then((result) => {
+         navigate( location?.state|| "/");
         if (result.user) {
           Swal.fire({
             position: "top-end",
@@ -71,9 +75,9 @@ const Register = () => {
           <div className="card-body">
             <div className="text-start mb-4">
               <div className="flex justify-center items-center gap-2 mb-2">
-                <GiOpenBook size={28} className="text-[#1EC28E]" />
+              <GraduationCap  size={18} lg:size={28} className="h-8 w-8 text-primary" />
                 <Link to="/" className="text-xl text-gray-700 font-bold">
-                  EduConnect
+                  ScholarBridge
                 </Link>
               </div>
               <h1 className="text-xl font-bold text-center">Sign Up</h1>
@@ -86,7 +90,7 @@ const Register = () => {
                   <input
                     name="name"
                     type="text"
-                    className="input w-full border border-[#1EC28E] rounded-lg p-3"
+                    className="input w-full border border-[#935EEF] rounded-lg p-3"
                     placeholder="Name"
                   />
                 </div>
@@ -95,25 +99,25 @@ const Register = () => {
                   <input
                     name="email"
                     type="email"
-                    className="input w-full border border-[#1EC28E] rounded-lg p-3"
+                    className="input w-full border border-[#935EEF] rounded-lg p-3"
                     placeholder="Email"
                   />
                 </div>
-                <div>
+                {/* <div>
                   <label className="label font-semibold">Password</label>
                   <input
                     name="password"
                     type="password"
-                    className="input w-full border border-[#1EC28E] rounded-lg p-3"
+                    className="input w-full border border-[#935EEF] rounded-lg p-3"
                     placeholder="Password"
                   />
-                </div>
+                </div> */}
                 <div>
                   <label className="label font-semibold">Photo URL</label>
                   <input
                     name="photo"
                     type="text"
-                    className="input w-full border border-[#1EC28E] rounded-lg p-3"
+                    className="input w-full border border-[#935EEF] rounded-lg p-3"
                     placeholder="Photo URL"
                   />
                 </div>
@@ -128,7 +132,7 @@ const Register = () => {
                       id="password"
                       placeholder="Enter your password"
                       required
-                      className="w-full px-4 py-3 rounded-md bg-white border border-[#1EC28E]"
+                      className="w-full px-4 py-3 rounded-md bg-white border border-[#935EEF]"
                     />
                     <button
                       type="button"
@@ -136,14 +140,14 @@ const Register = () => {
                       className="absolute top-3 right-3 text-gray-600"
                     >
                       {showPassword ? (
-                        <FaEyeSlash size={20} className="text-[#1EC28E]" />
+                        <FaEyeSlash size={20} className="text-[#935EEF]" />
                       ) : (
-                        <FaEye size={20} className="text-[#1EC28E]" />
+                        <FaEye size={20} className="text-[#935EEF]" />
                       )}
                     </button>
                   </div>
                 </div>
-                <button className="btn w-full mt-2 bg-[#1EC28E] hover:bg-[#17aa7a] text-white border-none rounded-lg">
+                <button className="btn w-full mt-2 bg-[#935EEF] hover:bg-[#9476c7] text-white border-none rounded-lg">
                   Register
                 </button>
               </fieldset>

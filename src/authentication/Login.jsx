@@ -10,6 +10,7 @@ import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import SocialLogin from "./SocialLogin";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { AuthContex } from "../Contex/AuthContex";
+import { GraduationCap } from "lucide-react";
 
 const Login = () => {
   const { SingInUser } = useContext(AuthContex);
@@ -76,9 +77,9 @@ const Login = () => {
           <div className="card-body">
             <div className="text-start mb-4">
               <div className="flex justify-center items-center gap-2 mb-2">
-                <GiOpenBook size={28} className="text-[#1EC28E]" />
+                <GraduationCap size={18} lg:size={28} className="h-8 w-8 text-primary" />
                 <Link to="/" className="text-xl text-gray-700 font-bold">
-                  EduConnect
+                  ScholarBridge
                 </Link>
               </div>
               <h1 className="text-xl font-bold text-center">Sign Up</h1>
@@ -91,7 +92,7 @@ const Login = () => {
                   <input
                     name="email"
                     type="email"
-                    className="input w-full border border-[#1EC28E] rounded-lg p-3"
+                    className="input w-full border border-[#935EEF] rounded-lg p-3"
                     placeholder="Email"
                   />
                 </div>
@@ -106,25 +107,25 @@ const Login = () => {
                       id="password"
                       placeholder="Enter your password"
                       required
-                      className="w-full px-4 py-3 rounded-md bg-white border border-[#1EC28E]"
+                      className="w-full px-4 py-3 rounded-md bg-white border border-[#935EEF]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute top-3 right-3 text-gray-600"
                     >
-                      {showPassword ? <FaEyeSlash size={20} className="text-[#1EC28E]"/> : <FaEye size={20} className="text-[#1EC28E]" />}
+                      {showPassword ? <FaEyeSlash size={20} className="text-[#935EEF]"/> : <FaEye size={20} className="text-[#935EEF]" />}
                     </button>
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <a className="link link-hover text-sm text-[#1EC28E]">
+                  <a className="link link-hover text-sm text-[#26374A]">
                     Forgot password?
                   </a>
                 </div>
-                <button className="btn w-full mt-2 bg-[#1EC28E] hover:bg-[#17aa7a] text-white border-none rounded-lg">
-                  Register
+                <button className="btn w-full mt-2 bg-[#935EEF] hover:bg-[#9177bc] text-white border-none rounded-lg">
+                 Login
                 </button>
               </fieldset>
               
