@@ -6,9 +6,14 @@ import Login from "../authentication/Login";
 import Header from "../pages/Header/Header";
 import Error from "../Error(404)/Error";
 import UserDashBoard from "../pages/UserDashBoard/UserDashBoard";
-import PrivateRoutes from "../Private/PrivateRoutes";
 import AdminDashBoard from "../pages/AdminDashBoard/AdminDashBoard";
 import AllScholarship from "../pages/AllScholarship/AllScholarship";
+import PrivateRoutes from "../Private/PrivateRoutes";
+// import DashboardHome from "../pages/DashboardHome/DashboardHome";
+import DashBoardHome from "../pages/DashBoard/DashBoardHome";
+import Profile from "../pages/UserDashBoard/profile/Profile";
+import MyApplications from "../pages/UserDashBoard/profile/MyApplications/MyApplications";
+import MyReviews from "../pages/UserDashBoard/profile/MyApplications/ReviewModal/MyReviews/MyReviews";
 
 export const router = createBrowserRouter([
   {
@@ -20,24 +25,13 @@ export const router = createBrowserRouter([
         Component: Home,
       },
       {
-        path:"allScholarship",
-        Component:AllScholarship
-      },
-      {
-        path:"userdeshboard",
-        element:<PrivateRoutes><UserDashBoard></UserDashBoard></PrivateRoutes>
-
-      },
-      {
-        path:"adminDashboard",
-        element:<PrivateRoutes><AdminDashBoard></AdminDashBoard></PrivateRoutes>
-
+        path: "allScholarship",
+        Component: AllScholarship,
       },
       {
         path: "header",
         Component: Header,
       },
-
       {
         path: "register",
         Component: Register,
@@ -47,9 +41,39 @@ export const router = createBrowserRouter([
         Component: Login,
       },
     ],
-
-    
   },
+
+  // ✅ Dashboard route with nested routes
+ {
+  path: "dashboard",
+  element: <PrivateRoutes><DashBoardHome /></PrivateRoutes>,
+  children: [
+    {
+      path: "user",
+      element: <PrivateRoutes><UserDashBoard /></PrivateRoutes>,
+      children: [
+        {
+          path: "profile",
+          element: <Profile />,
+        },
+        {
+          path: "applications",
+          element: <MyApplications />,
+        },
+        {
+          path: "reviews",
+          element: <MyReviews />,
+        },
+      ],
+    },
+    {
+      path: "admin",
+      element: <AdminDashBoard />,
+    },
+  ],
+},
+
+
   {
     path: "*",
     Component: Error,
