@@ -35,6 +35,8 @@ export const router = createBrowserRouter([
       {
         path: "allScholarship",
         Component: AllScholarship,
+           loader: () => fetch("http://localhost:5000/find-all-scholarship")
+
       },
       {
         path: "header",
