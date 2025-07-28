@@ -38,32 +38,44 @@ const DetailsScholarship = () => {
   );
 
   return (
-    <div className="max-w-4xl mx-auto p-6 border rounded-lg border-purple-300 shadow-lg">
+    <div className="max-w-4xl my-6  mx-auto p-6  rounded-lg shadow-lg">
       {/* Scholarship Details */}
       <div className="flex flex-col md:flex-row items-center md:items-start gap-6 border-b pb-6 mb-6 border-purple-200">
         {/* University Image/Logo */}
-        <img
-          src={scholarship.universityImage || scholarship.universityLogo}
-          alt={scholarship.universityName}
-          className=" object-contain rounded-md shadow-md border border-purple-200"
-        />
+        <div className="flex-1">
+          <img
+            src={scholarship.universityImage || scholarship.universityLogo}
+            alt={scholarship.universityName}
+            className=" object-contain rounded-md shadow-md border border-purple-200"
+          />
+        </div>
 
         {/* Details */}
-        <div className="flex-1 text-gray-900 space-y-2">
+        <div className="flex-1 text-gray-900 space-y-4">
           <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
-            <FaUniversity className="text-purple-500" /> {scholarship.universityName}
+            <FaUniversity className="text-purple-500" />{" "}
+            {scholarship.universityName}
           </h1>
 
-          <LabelWithIcon icon={FaTag} text={`Category: ${scholarship.scholarshipCategory}`} />
+          <LabelWithIcon
+            icon={FaTag}
+            text={`Category: ${scholarship.scholarshipCategory}`}
+          />
 
           <LabelWithIcon
             icon={FaMapMarkerAlt}
             text={`Location: ${scholarship.universityCountry}, ${scholarship.universityCity}`}
           />
 
-          <LabelWithIcon icon={FaCalendarAlt} text={`Application Deadline: ${scholarship.applicationDeadline}`} />
+          <LabelWithIcon
+            icon={FaCalendarAlt}
+            text={`Application Deadline: ${scholarship.applicationDeadline}`}
+          />
 
-          <LabelWithIcon icon={FaBookOpen} text={`Subject Name: ${scholarship.subjectName}`} />
+          <LabelWithIcon
+            icon={FaBookOpen}
+            text={`Subject Name: ${scholarship.subjectName}`}
+          />
 
           <div className="mt-2">
             <p className="flex items-center gap-2 font-semibold text-gray-800">
@@ -73,14 +85,26 @@ const DetailsScholarship = () => {
           </div>
 
           {scholarship.stipend && (
-            <LabelWithIcon icon={FaCoins} text={`Stipend: ${scholarship.stipend}`} />
+            <LabelWithIcon
+              icon={FaCoins}
+              text={`Stipend: ${scholarship.stipend}`}
+            />
           )}
 
-          <LabelWithIcon icon={FaRegCalendarCheck} text={`Post Date: ${scholarship.postDate}`} />
+          <LabelWithIcon
+            icon={FaRegCalendarCheck}
+            text={`Post Date: ${scholarship.postDate}`}
+          />
 
-          <LabelWithIcon icon={FaMoneyBillWave} text={`Service Charge: ${scholarship.serviceCharge}`} />
+          <LabelWithIcon
+            icon={FaMoneyBillWave}
+            text={`Service Charge: ${scholarship.serviceCharge}`}
+          />
 
-          <LabelWithIcon icon={FaFileInvoiceDollar} text={`Application Fees: ${scholarship.applicationFees}`} />
+          <LabelWithIcon
+            icon={FaFileInvoiceDollar}
+            text={`Application Fees: ${scholarship.applicationFees}`}
+          />
 
           <button
             type="button"
@@ -109,15 +133,20 @@ const DetailsScholarship = () => {
               />
               <div>
                 <h3 className="text-lg font-semibold flex items-center gap-2">
-                  <FaUniversity className="text-purple-400" /> {reviews[currentIndex].reviewerName}
+                  <FaUniversity className="text-purple-400" />{" "}
+                  {reviews[currentIndex].reviewerName}
                 </h3>
                 <p className="text-sm text-gray-500">
-                  {new Date(reviews[currentIndex].reviewDate).toLocaleDateString()}
+                  {new Date(
+                    reviews[currentIndex].reviewDate
+                  ).toLocaleDateString()}
                 </p>
                 <p className="text-yellow-500 font-bold">
                   {"⭐".repeat(reviews[currentIndex].ratingPoint)}
                 </p>
-                <p className="mt-2 text-gray-700">{reviews[currentIndex].reviewerComments}</p>
+                <p className="mt-2 text-gray-700">
+                  {reviews[currentIndex].reviewerComments}
+                </p>
               </div>
             </div>
 
