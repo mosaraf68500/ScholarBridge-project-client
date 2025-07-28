@@ -28,6 +28,7 @@ import DashboardLayout from "../Layouts/DashboardLayout/DashboardLayout ";
 import Profile from "../pages/UserDashBoard/profile/Profile";
 import MyApplications from "../pages/UserDashBoard/profile/MyApplications/MyApplications";
 import MyReviews from "../pages/UserDashBoard/profile/MyApplications/ReviewModal/MyReviews/MyReviews";
+import MakeAdmin from "../pages/DashBoard/MakeAdmin/MakeAdmin";
 
 export const router = createBrowserRouter([
   {
@@ -162,6 +163,10 @@ export const router = createBrowserRouter([
       path: "reviews",
       element: <MyReviews />,
     },
+    {
+      path:"makeAdmin",
+      Component:MakeAdmin
+    }
   ],
 }
 
