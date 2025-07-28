@@ -1,28 +1,23 @@
 import React from 'react';
-import { useLoaderData } from 'react-router'; // ✅ ঠিক রাউটার থেকে ইমপোর্ট করো
+import { useLoaderData } from 'react-router';
 import ScholarshipCard from './ScholarshipCard';
 
 const AllScholarship = () => {
-  const data = useLoaderData();
-  console.log('Loader data:', data);
+    const scholarships = useLoaderData();
+    console.log("Scholarship data:", scholarships);
+    console.log("Is Array:", Array.isArray(scholarships));
 
-  const scholarships = data?.Scholarships || []; // ✅ ডাটা থেকে Scholarships অ্যারে বের করো
-
-  if (scholarships.length === 0) {
     return (
-      <div className="text-center text-red-500 font-semibold text-lg my-10">
-        🚫 No scholarship data found!
-      </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
+            {Array.isArray(scholarships) && scholarships.length > 0 ? (
+                scholarships.map((scholar, index) => (
+                    <ScholarshipCard key={scholar._id || index} scholar={scholar} />
+                ))
+            ) : (
+                <p className="text-center text-red-500">No data found</p>
+            )}
+        </div>
     );
-  }
-
-  return (
-    <div className="grid gap-6 p-6 grid-cols-1 md:grid-cols-2">
-      {scholarships.map((scholar, idx) => (
-        <ScholarshipCard key={idx} scholar={scholar} />
-      ))}
-    </div>
-  );
 };
 
 export default AllScholarship;

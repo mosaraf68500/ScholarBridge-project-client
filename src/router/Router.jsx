@@ -22,6 +22,7 @@ import ManageScholarship from "../pages/AdminDashBoard/ManageScholarship";
 import ManageAppliedApplication from "../pages/AdminDashBoard/ManageAppliedApplication";
 import ManageUsers from "../pages/AdminDashBoard/ManageUsers";
 import ManageReview from "../pages/AdminDashBoard/ManageReview";
+import DetailsScholarship from "../pages/AllScholarship/DetailsScholarship";
 
 export const router = createBrowserRouter([
   {
@@ -36,6 +37,15 @@ export const router = createBrowserRouter([
         path: "allScholarship",
         Component: AllScholarship,
            loader: () => fetch("http://localhost:5000/find-all-scholarship")
+
+      },
+      {
+        path: "/details/:id",
+        loader: ({ params }) =>
+          fetch(
+            `http://localhost:5000/scholarships/${params.id}`
+          ),
+          element:<PrivateRoutes><DetailsScholarship></DetailsScholarship></PrivateRoutes>
 
       },
       {

@@ -37,7 +37,9 @@ const AddScholarship = () => {
     setUploading(true);
     try {
       const res = await axios.post(
-        `https://api.imgbb.com/1/upload?key=YOUR_IMGBB_API_KEY`,
+        `https://api.imgbb.com/1/upload?key=${
+          import.meta.env.VITE_Imagebb_KEY
+        }`,
         form
       );
       setImageUrl(res.data.data.url);
@@ -57,9 +59,9 @@ const AddScholarship = () => {
       ...formData,
       universityLogo: imageUrl,
     };
-    console.log(payload);
+
     try {
-      await axios.post("http://localhost:5000/Scholarships", formData);
+      await axios.post("http://localhost:5000/Scholarships", payload);
       alert("Scholarship added successfully!");
     } catch (err) {
       console.error("Error submitting form:", err);

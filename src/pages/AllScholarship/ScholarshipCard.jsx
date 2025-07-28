@@ -1,104 +1,93 @@
-import React from 'react';
+import { Info } from "lucide-react";
+import React from "react";
 import {
-  FaUniversity,
   FaMapMarkerAlt,
+  FaBook,
+  FaMoneyBillAlt,
   FaCalendarAlt,
-  FaListAlt,
-  FaDollarSign,
+  FaUniversity,
   FaStar,
-  FaInfoCircle,
-} from 'react-icons/fa';
+} from "react-icons/fa";
+import { Link } from "react-router";
 
-// Individual Card Component
 const ScholarshipCard = ({ scholar }) => {
   const {
     universityName,
     universityCountry,
     universityCity,
-    universityLogo, // image/logo url
-    scholarshipCategory,
     subjectCategory,
+    scholarshipCategory,
     applicationFees,
     applicationDeadline,
-    review = [], // array of numbers like [4, 5, 3]
+    image,
+    rating,
+    _id
   } = scholar;
 
-  const averageRating =
-    review.length > 0
-      ? (review.reduce((sum, r) => sum + r, 0) / review.length).toFixed(1)
-      : 'N/A';
-
   return (
-    <div className="bg-white shadow-md rounded-2xl overflow-hidden flex flex-col sm:flex-row p-4 hover:shadow-lg transition">
-      <img
-        src={universityLogo}
-        alt={universityName}
-        className="w-full sm:w-48 h-48 object-cover rounded-lg border border-green-300"
-      />
-      <div className="sm:ml-6 mt-4 sm:mt-0 flex-1 flex flex-col justify-between">
-        <div className="space-y-2">
-          <h2 className="text-xl font-semibold flex items-center gap-2 text-gray-800">
-            <FaUniversity className="text-green-600" /> {universityName}
+    <div className="flex flex-col md:flex-row bg-white rounded-xl shadow-md overflow-hidden p-4 gap-4">
+      {/* Left side image */}
+      <div className="md:w-1/3 w-full">
+        <img
+          src={image || "https://via.placeholder.com/150"}
+          alt={universityName}
+          className="w-full h-40 object-cover rounded-lg"
+        />
+      </div>
+
+      {/* Right side text content */}
+      <div className="md:w-2/3 w-full flex flex-col justify-between">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+            <FaUniversity className="text-[#A884E7]" />
+            {universityName}
           </h2>
 
-          <p className="text-gray-600 flex items-center gap-2">
-            <FaListAlt className="text-green-600" />
+          <p className="text-sm text-gray-600 mb-1 flex items-center gap-2">
+            <FaBook className="text-[#A884E7]" />
             <strong>Scholarship:</strong> {scholarshipCategory}
           </p>
 
-          <p className="text-gray-600 flex items-center gap-2">
-            <FaMapMarkerAlt className="text-green-600" />
+          <p className="text-sm text-gray-600 mb-1 flex items-center gap-2">
+            <FaMapMarkerAlt className="text-[#A884E7]" />
             <strong>Location:</strong> {universityCity}, {universityCountry}
           </p>
 
-          <p className="text-gray-600 flex items-center gap-2">
-            <FaCalendarAlt className="text-green-600" />
+          <p className="text-sm text-gray-600 mb-1 flex items-center gap-2">
+            <FaCalendarAlt className="text-[#A884E7]" />
             <strong>Deadline:</strong> {applicationDeadline}
           </p>
 
-          <p className="text-gray-600 flex items-center gap-2">
-            <FaListAlt className="text-green-600" />
+          <p className="text-sm text-gray-600 mb-1 flex items-center gap-2">
+            <FaBook className="text-[#A884E7]" />
             <strong>Subject:</strong> {subjectCategory}
           </p>
 
-          <p className="text-gray-600 flex items-center gap-2">
-            <FaDollarSign className="text-green-600" />
-            <strong>Application Fee:</strong> ${applicationFees}
+          <p className="text-sm text-gray-600 mb-1 flex items-center gap-2">
+            <FaMoneyBillAlt className="text-[#A884E7]" />
+            <strong>Application Fees:</strong> ${applicationFees}
           </p>
 
-          <p className="text-gray-600 flex items-center gap-2">
-            <FaStar className="text-yellow-500" />
-            <strong>Rating:</strong> {averageRating}
-          </p>
+          {rating && (
+            <p className="text-sm text-gray-600 mb-1 flex items-center gap-2">
+              <FaStar className="text-[#955cf7]" />
+              <strong>Rating:</strong> {rating.toFixed(1)} ⭐
+            </p>
+          )}
         </div>
 
         <div className="mt-4">
-          <button className="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md">
-            <FaInfoCircle /> Details
-          </button>
+          <Link
+            to={`/details/${_id}`}
+            className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#955cf7] text-white text-sm font-medium rounded-lg hover:opacity-90 transition"
+          >
+            <Info className="w-4 h-4 text-white" />
+            Details
+          </Link>
         </div>
       </div>
     </div>
   );
 };
 
-// Main List Component
-const ScholarshipList = ({ scholarships }) => {
-  if (!scholarships || scholarships.length === 0) {
-    return (
-      <p className="text-center text-red-500 font-semibold text-lg my-10">
-        🚫 No scholarship data found!
-      </p>
-    );
-  }
-
-  return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {scholarships.map((scholar) => (
-        <ScholarshipCard key={scholar._id} scholar={scholar} />
-      ))}
-    </div>
-  );
-};
-
-export default ScholarshipList;
+export default ScholarshipCard;
