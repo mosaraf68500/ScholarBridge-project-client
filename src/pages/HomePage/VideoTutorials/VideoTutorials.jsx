@@ -4,19 +4,32 @@ const videos = [
   {
     id: 1,
     title: "How to Apply for a Scholarship?",
-    url: "https://www.youtube.com/embed/TNQUjUqR5x0",
+    url: "https://youtu.be/kXgJei4u-TA?si=T37S_CO5c78vzvwz",
   },
   {
     id: 2,
     title: "Write a Powerful Motivation Letter",
-    url: "https://www.youtube.com/embed/9Hb5v9mm3OI",
+    url: "https://youtu.be/3K2aK4HXKEo?si=NflehYmx_cDp8obT",
   },
   {
     id: 3,
     title: "Scholarship Interview Tips & Tricks",
-    url: "https://www.youtube.com/embed/3aPI7zUyx4A",
+    url: "https://youtu.be/-TW-mUU2tRE?si=cQz-smQkdo1wPfyN",
   },
 ];
+
+// YouTube URL থেকে ভিডিও আইডি বের করে embed URL বানানোর ফাংশন
+const getEmbedUrl = (url) => {
+  // প্রথমে ভিডিও আইডি ধরার জন্য regex ইউজ করা হচ্ছে
+  const regex =
+    /(?:youtube\.com\/(?:embed\/|watch\?v=|v\/|.*v=)|youtu\.be\/)([^&?]+)/;
+  const match = url.match(regex);
+  if (match && match[1]) {
+    return `https://www.youtube.com/embed/${match[1]}`;
+  }
+  // যদি ভিডিও আইডি না মেলে, তাহলে খালি string রিটার্ন করো
+  return "";
+};
 
 const VideoTutorials = () => {
   return (
@@ -32,7 +45,7 @@ const VideoTutorials = () => {
               <div className="aspect-w-16 aspect-h-9">
                 <iframe
                   className="w-full h-52 rounded-md"
-                  src={video.url}
+                  src={getEmbedUrl(video.url)}
                   title={video.title}
                   frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

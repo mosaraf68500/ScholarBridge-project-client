@@ -32,7 +32,7 @@ const Navbar = () => {
             <NavLink to="/userdeshboard">User Dashboard</NavLink>
           </li>
           <li>
-            <NavLink to="/dashboard"> Dashboard</NavLink>
+            <NavLink to="/dashboardLayout"> Dashboard</NavLink>
           </li>
           <li>
             <NavLink to="/admin-Login">Admin Dashboard</NavLink>

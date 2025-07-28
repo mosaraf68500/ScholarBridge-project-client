@@ -8,44 +8,69 @@ import Swal from "sweetalert2";
 import SocialLogin from "./SocialLogin";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { GraduationCap } from "lucide-react";
-
+import useAxios from "../Hooks/useAxios";
+import { updateProfile } from "firebase/auth";
 const Register = () => {
   const { createUser } = useContext(AuthContex);
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
     const location=useLocation();
+    const axiosInstance = useAxios();
 
-  const handeRegistetionForm = (e) => {
-    e.preventDefault();
-    const form = e.target;
-    const name = form.name.value;
-    const email = form.email.value;
-    const password = form.password.value;
-    const photo = form.photo.value;
-    console.log(name, email, password, photo);
 
-    createUser(email, password)
-      .then((result) => {
-         navigate( location?.state|| "/");
-        if (result.user) {
-          Swal.fire({
-            position: "top-end",
-            icon: "success",
-            title: "Registration successful!",
-            showConfirmButton: false,
-            timer: 1500,
-          });
-          form.reset();
-        }
-      })
-      .catch((error) => {
-        Swal.fire({
-          icon: "error",
-          title: "Oops...",
-          text: error.message,
-        });
+const handeRegistetionForm = async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const name = form.name.value;
+  const email = form.email.value;
+  const password = form.password.value;
+  const photo = form.photo.value;
+
+  try {
+    const result = await createUser(email, password);
+
+    if (result.user) {
+      // update user info in database
+      const userInfo = {
+        email: email,
+        role: "user",
+        created_at: new Date().toISOString(),
+        last_log_in: new Date().toISOString(),
+      };
+
+      const userRes = await axiosInstance.post("/users", userInfo);
+      console.log("User inserted in DB:", userRes.data);
+
+      // update user profile in firebase
+      const userProfile = {
+        displayName: name,
+        photoURL: photo,
+      };
+
+      await updateProfile(result.user, userProfile); // ঠিক করা হয়েছে এখানে
+
+      Swal.fire({
+        position: "top-end",
+        icon: "success",
+        title: "Registration successful!",
+        showConfirmButton: false,
+        timer: 1500,
       });
-  };
+
+      form.reset();
+      navigate(location?.state || "/");
+    }
+  } catch (error) {
+    console.error(error);
+    Swal.fire({
+      icon: "error",
+      title: "Oops...",
+      text: error.message,
+    });
+  }
+};
+
+
 
   return (
     <div className="min-h-screen bg-base-200 flex items-center justify-center px-4 pt-8">

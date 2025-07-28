@@ -11,9 +11,9 @@ import AllScholarship from "../pages/AllScholarship/AllScholarship";
 import PrivateRoutes from "../Private/PrivateRoutes";
 // import DashboardHome from "../pages/DashboardHome/DashboardHome";
 import DashBoardHome from "../pages/DashBoard/DashBoardHome";
-import Profile from "../pages/UserDashBoard/profile/Profile";
-import MyApplications from "../pages/UserDashBoard/profile/MyApplications/MyApplications";
-import MyReviews from "../pages/UserDashBoard/profile/MyApplications/ReviewModal/MyReviews/MyReviews";
+
+// import MyApplications from "../pages/UserDashBoard/profile/MyApplications/MyApplications";
+// import MyReviews from "../pages/UserDashBoard/profile/MyApplications/ReviewModal/MyReviews/MyReviews";
 import AdminLogin from "../pages/AdminDashBoard/AdminLogin";
 import AdminDeshBoard from "../pages/AdminDashBoard/AdminDeshBoard";
 import AdminProfile from "../pages/AdminDashBoard/AdminProfile";
@@ -23,6 +23,11 @@ import ManageAppliedApplication from "../pages/AdminDashBoard/ManageAppliedAppli
 import ManageUsers from "../pages/AdminDashBoard/ManageUsers";
 import ManageReview from "../pages/AdminDashBoard/ManageReview";
 import DetailsScholarship from "../pages/AllScholarship/DetailsScholarship";
+
+import DashboardLayout from "../Layouts/DashboardLayout/DashboardLayout ";
+import Profile from "../pages/UserDashBoard/profile/Profile";
+import MyApplications from "../pages/UserDashBoard/profile/MyApplications/MyApplications";
+import MyReviews from "../pages/UserDashBoard/profile/MyApplications/ReviewModal/MyReviews/MyReviews";
 
 export const router = createBrowserRouter([
   {
@@ -136,4 +141,28 @@ export const router = createBrowserRouter([
     path: "*",
     Component: Error,
   },
+
+ {
+  path: "dashboardLayout",
+  element: (
+    <PrivateRoutes>
+      <DashboardLayout />
+    </PrivateRoutes>
+  ),
+  children: [
+    {
+      path: "profile",
+      Component:Profile
+    },
+    {
+      path: "application",
+      element: <MyApplications />,
+    },
+    {
+      path: "reviews",
+      element: <MyReviews />,
+    },
+  ],
+}
+
 ]);
