@@ -1,10 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import useAuth from './useAuth';
+
 import useAxiosSecure from './useAxiosSecure';
+import { use } from 'react';
+import { AuthContex } from '../Contex/AuthContex';
 
 
 const useUserRole = () => {
-    const { user, loading: authLoading } = useAuth();
+    const { user, loading: authLoading } = use(AuthContex);
     const axiosSecure = useAxiosSecure();
 
     const { data: role = 'user', isLoading: roleLoading, refetch } = useQuery({

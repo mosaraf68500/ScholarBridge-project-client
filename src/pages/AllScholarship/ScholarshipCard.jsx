@@ -1,4 +1,3 @@
-import { Info } from "lucide-react";
 import React from "react";
 import {
   FaMapMarkerAlt,
@@ -8,7 +7,8 @@ import {
   FaUniversity,
   FaStar,
 } from "react-icons/fa";
-import { Link } from "react-router";
+import { Info } from "lucide-react";
+import { Link } from "react-router"; // ✅ make sure to use 'react-router-dom'
 
 const ScholarshipCard = ({ scholar }) => {
   const {
@@ -19,69 +19,67 @@ const ScholarshipCard = ({ scholar }) => {
     scholarshipCategory,
     applicationFees,
     applicationDeadline,
-    image,
     rating,
-    _id
+    universityLogo,
+    _id,
   } = scholar;
 
   return (
-    <div className="flex flex-col md:flex-row bg-white rounded-xl shadow-md overflow-hidden p-4 gap-4">
-      {/* Left side image */}
-      <div className="md:w-1/3 w-full">
+    <div className="flex flex-col md:flex-row bg-white rounded-2xl shadow-lg overflow-hidden transition hover:shadow-xl duration-300">
+      {/* Image section */}
+      <div className="w-full md:w-1/2 h-64 md:h-auto">
         <img
-          src={image || "https://via.placeholder.com/150"}
+          src={universityLogo || "https://via.placeholder.com/300x200"}
           alt={universityName}
-          className="w-full h-40 object-cover rounded-lg"
+          className="w-full h-full object-cover"
         />
       </div>
 
-      {/* Right side text content */}
-      <div className="md:w-2/3 w-full flex flex-col justify-between">
+      {/* Content section */}
+      <div className="w-full md:w-1/2 p-5 flex flex-col justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-            <FaUniversity className="text-[#A884E7]" />
+          <h2 className="text-xl font-semibold text-gray-800 flex items-center gap-2 mb-2">
+            <FaUniversity className="text-[#955cf7]" />
             {universityName}
           </h2>
 
-          <p className="text-sm text-gray-600 mb-1 flex items-center gap-2">
-            <FaBook className="text-[#A884E7]" />
-            <strong>Scholarship:</strong> {scholarshipCategory}
-          </p>
-
-          <p className="text-sm text-gray-600 mb-1 flex items-center gap-2">
-            <FaMapMarkerAlt className="text-[#A884E7]" />
-            <strong>Location:</strong> {universityCity}, {universityCountry}
-          </p>
-
-          <p className="text-sm text-gray-600 mb-1 flex items-center gap-2">
-            <FaCalendarAlt className="text-[#A884E7]" />
-            <strong>Deadline:</strong> {applicationDeadline}
-          </p>
-
-          <p className="text-sm text-gray-600 mb-1 flex items-center gap-2">
-            <FaBook className="text-[#A884E7]" />
-            <strong>Subject:</strong> {subjectCategory}
-          </p>
-
-          <p className="text-sm text-gray-600 mb-1 flex items-center gap-2">
-            <FaMoneyBillAlt className="text-[#A884E7]" />
-            <strong>Application Fees:</strong> ${applicationFees}
-          </p>
-
-          {rating && (
-            <p className="text-sm text-gray-600 mb-1 flex items-center gap-2">
-              <FaStar className="text-[#955cf7]" />
-              <strong>Rating:</strong> {rating.toFixed(1)} ⭐
-            </p>
-          )}
+          <ul className="space-y-1 text-sm text-gray-700">
+            <li className="flex items-center gap-2">
+              <FaBook className="text-[#A884E7]" />
+              <span><strong>Scholarship:</strong> {scholarshipCategory}</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <FaMapMarkerAlt className="text-[#A884E7]" />
+              <span><strong>Location:</strong> {universityCity}, {universityCountry}</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <FaCalendarAlt className="text-[#A884E7]" />
+              <span><strong>Deadline:</strong> {applicationDeadline}</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <FaBook className="text-[#A884E7]" />
+              <span><strong>Subject:</strong> {subjectCategory}</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <FaMoneyBillAlt className="text-[#A884E7]" />
+              <span><strong>Application Fee:</strong> ${applicationFees}</span>
+            </li>
+            {rating && (
+              <li className="flex items-center gap-2">
+                <FaStar className="text-[#f7b500]" />
+                <span><strong>Rating:</strong> {rating.toFixed(1)} ⭐</span>
+              </li>
+            )}
+          </ul>
         </div>
 
+        {/* Details button */}
         <div className="mt-4">
           <Link
             to={`/details/${_id}`}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#955cf7] text-white text-sm font-medium rounded-lg hover:opacity-90 transition"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#955cf7] hover:bg-[#7e46e3] text-white text-sm font-medium rounded-lg transition duration-200"
           >
-            <Info className="w-4 h-4 text-white" />
+            <Info className="w-4 h-4" />
             Details
           </Link>
         </div>

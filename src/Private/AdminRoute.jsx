@@ -1,12 +1,13 @@
-import React, { Children } from 'react';
-import useAuth from '../hooks/useAuth';
+import React, { Children, use } from 'react';
 
 import { Navigate } from 'react-router';
-import useUserRole from '../Hooks/UseUserRole';
+
 import Loading from '../LoadingPage/Loading';
+import useUserRole from '../Hooks/UseUserRole';
+import { AuthContex } from '../Contex/AuthContex';
 
 const AdminRoute = ({ children }) => {
-    const { user, loading } = useAuth();
+    const { user, loading } = use(AuthContex);
     const { role, roleLoading } = useUserRole();
 
     if (loading || roleLoading) {

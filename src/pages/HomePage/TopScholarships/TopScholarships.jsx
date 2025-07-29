@@ -59,7 +59,7 @@ const TopScholarships = () => {
               className="bg-white shadow-md rounded-lg overflow-hidden "
             >
               <img
-                src={scholarship.universityImage || scholarship.image}
+                src={scholarship.universityLogo || scholarship.image}
                 alt={scholarship.universityName}
                 className="w-full h-48 object-cover"
               />

@@ -1,67 +1,203 @@
 import React from "react";
-import { FaUserShield } from "react-icons/fa";
 import { NavLink, Outlet } from "react-router";
+import {
+  FaHome,
+  FaUser,
+  FaFileAlt,
+  FaStar,
+  FaTasks,
+  FaUserShield,
+  FaGraduationCap,
+  FaClipboardList,
+  FaUsersCog,
+  FaStarHalfAlt,
+} from "react-icons/fa";
 import useUserRole from "../../Hooks/UseUserRole";
 
 const DashboardLayout = () => {
-      const { role, roleLoading } = useUserRole();
+  const { role, roleLoading } = useUserRole();
+
+  const baseLinkClasses =
+    "flex items-center gap-3 px-4 py-2 rounded-lg font-medium transition-colors duration-200 hover:bg-sky-100";
+
+  const activeLinkClasses = "bg-sky-200 text-sky-800";
+
   return (
     <div className="drawer lg:drawer-open">
       <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
       <div className="drawer-content flex flex-col">
-        {/* ✅ Top Navbar Title */}
-        <div className="navbar bg-base-300 w-full">
-          <div className="flex-none lg:hidden">
+        {/* Topbar for mobile */}
+        <div className="navbar bg-base-300 w-full lg:hidden">
+          <div className="flex-none">
             <label htmlFor="my-drawer-2" className="btn btn-square btn-ghost">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
-                className="inline-block h-6 w-6 stroke-current"
+                className="inline-block w-6 h-6 stroke-current"
               >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth="2"
                   d="M4 6h16M4 12h16M4 18h16"
-                ></path>
+                />
               </svg>
             </label>
           </div>
-          <div className="flex-1 text-xl font-bold px-4">Dashboard</div>
+          <div className="flex-1 text-xl font-semibold ml-3">Dashboard</div>
         </div>
 
-        {/* ✅ Page content will be shown here */}
+        {/* Main Content */}
         <div className="p-4">
           <Outlet />
         </div>
       </div>
 
+      {/* Sidebar */}
       <div className="drawer-side">
         <label htmlFor="my-drawer-2" className="drawer-overlay"></label>
-        <ul className="menu bg-base-200 text-base-content min-h-full w-80 p-4 space-y-2">
-          {/* ✅ Sidebar Menu */}
+        <ul className="menu w-80 min-h-full bg-base-200 text-base-content p-4 space-y-1 overflow-y-auto">
+          {/* Common Links */}
           <li>
-            <NavLink to="/dashboardLayout">🏠 Home</NavLink>
-          </li>
-          <li>
-            <NavLink to="/dashboardLayout/profile">👤 My Profile</NavLink>
-          </li>
-          <li>
-            <NavLink to="/dashboardLayout/application">
-              📄 My Application
+            <NavLink
+              to="/dashboardLayout"
+              className={({ isActive }) =>
+                `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+              }
+            >
+              <FaHome />
+              Home
             </NavLink>
-          </li>
-          <li>
-            <NavLink to="/dashboardLayout/reviews">⭐ My Reviews</NavLink>
           </li>
 
           <li>
-            <NavLink to="/dashboardLayout/makeAdmin">
-              <FaUserShield className="inline-block mr-2" />
-              Make Admin
+            <NavLink
+              to="/dashboardLayout/profile"
+              className={({ isActive }) =>
+                `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+              }
+            >
+              <FaUser />
+              My Profile
             </NavLink>
           </li>
+
+          <li>
+            <NavLink
+              to="/dashboardLayout/application"
+              className={({ isActive }) =>
+                `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+              }
+            >
+              <FaFileAlt />
+              My Applications
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink
+              to="/dashboardLayout/reviews"
+              className={({ isActive }) =>
+                `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+              }
+            >
+              <FaStar />
+              My Reviews
+            </NavLink>
+          </li>
+
+          {/* Rider Links */}
+          {!roleLoading && role === "rider" && (
+            <li>
+              <NavLink
+                to="/dashboardLayout/pending-deliveries"
+                className={({ isActive }) =>
+                  `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+                }
+              >
+                <FaTasks />
+                Pending Deliveries
+              </NavLink>
+            </li>
+          )}
+
+          {/* Admin Links */}
+          {!roleLoading && role === "admin" && (
+            <>
+              <li>
+                <NavLink
+                  to="/dashboardLayout/makeAdmin"
+                  className={({ isActive }) =>
+                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+                  }
+                >
+                  <FaUserShield />
+                  Make Admin
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink
+                  to="/dashboardLayout/add-scholarship"
+                  className={({ isActive }) =>
+                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+                  }
+                >
+                  <FaGraduationCap />
+                  Add Scholarship
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink
+                  to="/dashboardLayout/Manage-Scholarship"
+                  className={({ isActive }) =>
+                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+                  }
+                >
+                  <FaClipboardList />
+                  Manage Scholarship
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink
+                  to="/dashboardLayout/Manage-Applied-Application"
+                  className={({ isActive }) =>
+                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+                  }
+                >
+                  <FaClipboardList />
+                  Manage Applications
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink
+                  to="/dashboardLayout/Manage-Users"
+                  className={({ isActive }) =>
+                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+                  }
+                >
+                  <FaUsersCog />
+                  Manage Users
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink
+                  to="/dashboardLayout/Manage-Review"
+                  className={({ isActive }) =>
+                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+                  }
+                >
+                  <FaStarHalfAlt />
+                  Manage Reviews
+                </NavLink>
+              </li>
+            </>
+          )}
         </ul>
       </div>
     </div>
