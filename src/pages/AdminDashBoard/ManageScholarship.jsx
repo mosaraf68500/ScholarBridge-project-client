@@ -34,7 +34,7 @@ const ManageScholarship = () => {
       try {
         setLoading(true);
         const res = await axios.get(
-          "http://localhost:5000/find-all-scholarship"
+          "https://scholarship-budge-server.vercel.app/find-all-scholarship"
         );
 
         // ডেটা ম্যাপ করে id যুক্ত করা (_id থেকে id)
@@ -114,58 +114,55 @@ const ManageScholarship = () => {
   };
 
   // Update submit handler
-const handleUpdateSubmit = async (e) => {
-  e.preventDefault();
+  const handleUpdateSubmit = async (e) => {
+    e.preventDefault();
 
-  try {
-    const res = await axios.put(
-      `http://localhost:5000/Scholarships/${selectedScholarship.id}`,
-      {
+    try {
+      const res = await axios.put(
+        `https://scholarship-budge-server.vercel.app/Scholarships/${selectedScholarship.id}`,
+        {
+          ...formData,
+          universityRank: Number(formData.universityRank),
+          tuitionFees: formData.tuitionFees ? Number(formData.tuitionFees) : 0,
+          applicationFees: Number(formData.applicationFees),
+          serviceCharge: Number(formData.serviceCharge),
+        }
+      );
+
+      console.log("Response from backend:", res.data);
+
+      // Local formData দিয়েই আপডেট করলাম UI তে
+      const updatedScholar = {
         ...formData,
-        universityRank: Number(formData.universityRank),
-        tuitionFees: formData.tuitionFees ? Number(formData.tuitionFees) : 0,
-        applicationFees: Number(formData.applicationFees),
-        serviceCharge: Number(formData.serviceCharge),
-      }
-    );
+        id: selectedScholarship.id,
+      };
 
-    console.log("Response from backend:", res.data);
+      setData((prevData) =>
+        prevData.map((item) =>
+          item.id === selectedScholarship.id ? updatedScholar : item
+        )
+      );
 
-    // Local formData দিয়েই আপডেট করলাম UI তে
-    const updatedScholar = {
-      ...formData,
-      id: selectedScholarship.id,
-    };
+      Swal.fire({
+        icon: "success",
+        title: "Updated!",
+        text: "Scholarship updated successfully!",
+        timer: 2000,
+        showConfirmButton: false,
+      });
 
-    setData((prevData) =>
-      prevData.map((item) =>
-        item.id === selectedScholarship.id ? updatedScholar : item
-      )
-    );
+      setIsEditModalOpen(false);
+      setSelectedScholarship(null);
+    } catch (err) {
+      console.error("Update failed:", err);
 
-    Swal.fire({
-      icon: "success",
-      title: "Updated!",
-      text: "Scholarship updated successfully!",
-      timer: 2000,
-      showConfirmButton: false,
-    });
-
-    setIsEditModalOpen(false);
-    setSelectedScholarship(null);
-  } catch (err) {
-    console.error("Update failed:", err);
-
-    Swal.fire({
-      icon: "error",
-      title: "Oops...",
-      text: "Something went wrong while updating!",
-    });
-  }
-};
-
-
-
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "Something went wrong while updating!",
+      });
+    }
+  };
 
   // Delete handler
   const handleDelete = (id) => {
@@ -179,7 +176,7 @@ const handleUpdateSubmit = async (e) => {
       if (result.isConfirmed) {
         try {
           await axios.delete(
-            `http://localhost:5000/Scholarships/${id}`
+            `https://scholarship-budge-server.vercel.app/Scholarships/${id}`
           );
 
           setData((prev) => prev.filter((item) => item.id !== id));
@@ -252,7 +249,7 @@ const handleUpdateSubmit = async (e) => {
                   <FaEdit />
                 </button>
                 <button
-                  onClick={() => handleDelete(scholarship.id)} // id use করলাম consistency এর জন্য
+                  onClick={() => handleDelete(scholarship.id)} 
                   title="Delete"
                   className="text-red-600 hover:text-red-800"
                 >
@@ -265,128 +262,169 @@ const handleUpdateSubmit = async (e) => {
       </table>
 
       {/* Edit Modal */}
-     {/* Edit Modal */}
-{isEditModalOpen && (
-  <div
-    className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
-    onClick={() => setIsEditModalOpen(false)}
-  >
-    <div
-      className="bg-white rounded-lg p-6 w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-lg"
-      onClick={(e) => e.stopPropagation()}
-    >
-      <h3 className="text-2xl font-bold mb-4 text-center text-purple-700">
-        ✏️ Edit Scholarship Information
-      </h3>
-
-      <form
-        onSubmit={handleUpdateSubmit}
-        className="grid grid-cols-1 md:grid-cols-2 gap-4"
-      >
-        {/* Input Fields */}
-        {[
-          { name: "scholarshipName", placeholder: "Scholarship Name", type: "text" },
-          { name: "universityName", placeholder: "University Name", type: "text" },
-          { name: "universityCountry", placeholder: "University Country", type: "text" },
-          { name: "universityCity", placeholder: "University City", type: "text" },
-          { name: "universityRank", placeholder: "University World Rank", type: "number" },
-          { name: "tuitionFees", placeholder: "Tuition Fees (optional)", type: "number" },
-          { name: "applicationFees", placeholder: "Application Fees", type: "number" },
-          { name: "serviceCharge", placeholder: "Service Charge", type: "number" },
-          { name: "applicationDeadline", placeholder: "Application Deadline", type: "date" },
-          { name: "postDate", placeholder: "Post Date", type: "date" },
-          { name: "postedBy", placeholder: "Posted User Email", type: "email" },
-        ].map((input) => (
-          <input
-            key={input.name}
-            type={input.type}
-            name={input.name}
-            placeholder={input.placeholder}
-            onChange={handleChange}
-            value={formData[input.name]}
-            className="input border border-gray-300 rounded px-2 py-1"
-            required={input.name !== "tuitionFees"} // tuitionFees is optional
-          />
-        ))}
-
-        {/* Select Dropdowns */}
-        <select
-          name="subjectCategory"
-          onChange={handleChange}
-          value={formData.subjectCategory}
-          className="input border border-gray-300 rounded px-2 py-1"
-          required
-        >
-          <option value="">Select Subject Category</option>
-          <option value="Agriculture">Agriculture</option>
-          <option value="Engineering">Engineering</option>
-          <option value="Doctor">Doctor</option>
-        </select>
-
-        <select
-          name="scholarshipCategory"
-          onChange={handleChange}
-          value={formData.scholarshipCategory}
-          className="input border border-gray-300 rounded px-2 py-1"
-          required
-        >
-          <option value="">Select Scholarship Category</option>
-          <option value="Full Fund">Full Fund</option>
-          <option value="Partial">Partial</option>
-          <option value="Self Fund">Self Fund</option>
-        </select>
-
-        <select
-          name="degree"
-          onChange={handleChange}
-          value={formData.degree}
-          className="input border border-gray-300 rounded px-2 py-1"
-          required
-        >
-          <option value="">Select Degree</option>
-          <option value="Diploma">Diploma</option>
-          <option value="Bachelor">Bachelor</option>
-          <option value="Masters">Masters</option>
-        </select>
-
-        {/* Image Upload */}
-        <div className="flex flex-col col-span-full">
-          <label className="font-medium mb-1">University Logo/Image</label>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleImageUpload}
-            className="file-input"
-          />
-          {formData.universityLogo && (
-            <img
-              src={formData.universityLogo}
-              alt="University"
-              className="mt-2 w-24 h-24 object-cover rounded"
-            />
-          )}
-        </div>
-
-        <button
-          type="submit"
-          className="col-span-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded"
-        >
-          ✅ Update Scholarship
-        </button>
-      </form>
-
-      <div className="flex justify-end mt-4">
-        <button
+      {/* Edit Modal */}
+      {isEditModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
           onClick={() => setIsEditModalOpen(false)}
-          className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
         >
-          Cancel
-        </button>
-      </div>
-    </div>
-  </div>
-)}
+          <div
+            className="bg-white rounded-lg p-6 w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-lg"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-2xl font-bold mb-4 text-center text-purple-700">
+              ✏️ Edit Scholarship Information
+            </h3>
 
+            <form
+              onSubmit={handleUpdateSubmit}
+              className="grid grid-cols-1 md:grid-cols-2 gap-4"
+            >
+              {/* Input Fields */}
+              {[
+                {
+                  name: "scholarshipName",
+                  placeholder: "Scholarship Name",
+                  type: "text",
+                },
+                {
+                  name: "universityName",
+                  placeholder: "University Name",
+                  type: "text",
+                },
+                {
+                  name: "universityCountry",
+                  placeholder: "University Country",
+                  type: "text",
+                },
+                {
+                  name: "universityCity",
+                  placeholder: "University City",
+                  type: "text",
+                },
+                {
+                  name: "universityRank",
+                  placeholder: "University World Rank",
+                  type: "number",
+                },
+                {
+                  name: "tuitionFees",
+                  placeholder: "Tuition Fees (optional)",
+                  type: "number",
+                },
+                {
+                  name: "applicationFees",
+                  placeholder: "Application Fees",
+                  type: "number",
+                },
+                {
+                  name: "serviceCharge",
+                  placeholder: "Service Charge",
+                  type: "number",
+                },
+                {
+                  name: "applicationDeadline",
+                  placeholder: "Application Deadline",
+                  type: "date",
+                },
+                { name: "postDate", placeholder: "Post Date", type: "date" },
+                {
+                  name: "postedBy",
+                  placeholder: "Posted User Email",
+                  type: "email",
+                },
+              ].map((input) => (
+                <input
+                  key={input.name}
+                  type={input.type}
+                  name={input.name}
+                  placeholder={input.placeholder}
+                  onChange={handleChange}
+                  value={formData[input.name]}
+                  className="input border border-gray-300 rounded px-2 py-1"
+                  required={input.name !== "tuitionFees"} // tuitionFees is optional
+                />
+              ))}
+
+              {/* Select Dropdowns */}
+              <select
+                name="subjectCategory"
+                onChange={handleChange}
+                value={formData.subjectCategory}
+                className="input border border-gray-300 rounded px-2 py-1"
+                required
+              >
+                <option value="">Select Subject Category</option>
+                <option value="Agriculture">Agriculture</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Doctor">Doctor</option>
+              </select>
+
+              <select
+                name="scholarshipCategory"
+                onChange={handleChange}
+                value={formData.scholarshipCategory}
+                className="input border border-gray-300 rounded px-2 py-1"
+                required
+              >
+                <option value="">Select Scholarship Category</option>
+                <option value="Full Fund">Full Fund</option>
+                <option value="Partial">Partial</option>
+                <option value="Self Fund">Self Fund</option>
+              </select>
+
+              <select
+                name="degree"
+                onChange={handleChange}
+                value={formData.degree}
+                className="input border border-gray-300 rounded px-2 py-1"
+                required
+              >
+                <option value="">Select Degree</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Bachelor">Bachelor</option>
+                <option value="Masters">Masters</option>
+              </select>
+
+              {/* Image Upload */}
+              <div className="flex flex-col col-span-full">
+                <label className="font-medium mb-1">
+                  University Logo/Image
+                </label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageUpload}
+                  className="file-input"
+                />
+                {formData.universityLogo && (
+                  <img
+                    src={formData.universityLogo}
+                    alt="University"
+                    className="mt-2 w-24 h-24 object-cover rounded"
+                  />
+                )}
+              </div>
+
+              <button
+                type="submit"
+                className="col-span-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded"
+              >
+                ✅ Update Scholarship
+              </button>
+            </form>
+
+            <div className="flex justify-end mt-4">
+              <button
+                onClick={() => setIsEditModalOpen(false)}
+                className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

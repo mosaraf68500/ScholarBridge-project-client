@@ -1,38 +1,41 @@
 import { createBrowserRouter } from "react-router";
+
+// Layouts
 import Root from "../Layouts/Root/Root";
+import DashboardLayout from "../Layouts/DashboardLayout/DashboardLayout ";
+
+// Pages - Public
 import Home from "../pages/HomePage/Home/Home";
 import Register from "../authentication/Register";
 import Login from "../authentication/Login";
 import Header from "../pages/Header/Header";
 import Error from "../Error(404)/Error";
-// import UserDashBoard from "../pages/UserDashBoard/UserDashBoard";
-// import AdminDashBoard from "../pages/AdminDashBoard/AdminDashBoard";
 import AllScholarship from "../pages/AllScholarship/AllScholarship";
-import PrivateRoutes from "../Private/PrivateRoutes";
-// import DashboardHome from "../pages/DashboardHome/DashboardHome";
-
-// import MyApplications from "../pages/UserDashBoard/profile/MyApplications/MyApplications";
-// import MyReviews from "../pages/UserDashBoard/profile/MyApplications/ReviewModal/MyReviews/MyReviews";
+import DetailsScholarship from "../pages/AllScholarship/DetailsScholarship";
 import AdminLogin from "../pages/AdminDashBoard/AdminLogin";
-import AdminDeshBoard from "../pages/AdminDashBoard/AdminDeshBoard";
-import AdminProfile from "../pages/AdminDashBoard/AdminProfile";
+import Forbidden from "../pages/forbidden/Forbidden";
+
+// Pages - Dashboard
+import HomeDashBoard from "../pages/HomeDashBoard/HomeDashBoard";
+import Profile from "../pages/UserDashBoard/profile/Profile";
+import MyApplications from "../pages/UserDashBoard/profile/MyApplications/MyApplications";
+import MyReviews from "../pages/UserDashBoard/profile/MyApplications/ReviewModal/MyReviews/MyReviews";
 import AddScholarship from "../pages/AdminDashBoard/AddScholarship";
 import ManageScholarship from "../pages/AdminDashBoard/ManageScholarship";
 import ManageAppliedApplication from "../pages/AdminDashBoard/ManageAppliedApplication";
 import ManageUsers from "../pages/AdminDashBoard/ManageUsers";
 import ManageReview from "../pages/AdminDashBoard/ManageReview";
-import DetailsScholarship from "../pages/AllScholarship/DetailsScholarship";
-
-import DashboardLayout from "../Layouts/DashboardLayout/DashboardLayout ";
-import Profile from "../pages/UserDashBoard/profile/Profile";
-import MyApplications from "../pages/UserDashBoard/profile/MyApplications/MyApplications";
-import MyReviews from "../pages/UserDashBoard/profile/MyApplications/ReviewModal/MyReviews/MyReviews";
 import MakeAdmin from "../pages/DashBoard/MakeAdmin/MakeAdmin";
-import Forbidden from "../pages/forbidden/Forbidden";
+
+// Route Protection
+import PrivateRoutes from "../Private/PrivateRoutes";
 import AdminRoute from "../Private/AdminRoute";
-import HomeDashBoard from "../pages/HomeDashBoard/HomeDashBoard";
+import RoleBasedRoute from "../pages/DashBoard/RoleBasedRoute";
+import Payment from "../Payment/Payment";
+// import RoleBasedRoute from "../Private/RoleBasedRoute"; // ✅ newly added
 
 export const router = createBrowserRouter([
+  // ========== PUBLIC ROUTES ==========
   {
     path: "/",
     Component: Root,
@@ -44,15 +47,20 @@ export const router = createBrowserRouter([
       {
         path: "allScholarship",
         Component: AllScholarship,
-        loader: () => fetch("http://localhost:5000/find-all-scholarship"),
+        loader: () =>
+          fetch(
+            "https://scholarship-budge-server.vercel.app/find-all-scholarship"
+          ),
       },
       {
         path: "/details/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:5000/scholarships/${params.id}`),
+          fetch(
+            `https://scholarship-budge-server.vercel.app/scholarships/${params.id}`
+          ),
         element: (
           <PrivateRoutes>
-            <DetailsScholarship></DetailsScholarship>
+            <DetailsScholarship />
           </PrivateRoutes>
         ),
       },
@@ -69,23 +77,31 @@ export const router = createBrowserRouter([
         Component: Login,
       },
       {
+        path: "admin-Login",
+        Component: AdminLogin,
+      },
+      {
         path: "forbidden",
         Component: Forbidden,
       },
       {
-        path: "admin-Login",
-        Component: AdminLogin,
+        path: "payment/:scholarshipId",
+        element: (
+          <PrivateRoutes>
+            <Payment />
+          </PrivateRoutes>
+        ),
       },
     ],
   },
 
-  // ✅ Dashboard route with nested routes
-
+  // ========== ERROR PAGE ==========
   {
     path: "*",
     Component: Error,
   },
 
+  // ========== DASHBOARD ROUTES (Protected) ==========
   {
     path: "dashboardLayout",
     element: (
@@ -94,6 +110,7 @@ export const router = createBrowserRouter([
       </PrivateRoutes>
     ),
     children: [
+      // === Common Dashboard Home ===
       {
         index: true,
         Component: HomeDashBoard,
@@ -104,38 +121,61 @@ export const router = createBrowserRouter([
       },
       {
         path: "application",
-        element: <MyApplications />,
+        Component: MyApplications,
       },
       {
         path: "reviews",
-        element: <MyReviews />,
+        Component: MyReviews,
       },
+
+      // === Common Route for Admin & Moderator ===
       {
         path: "add-scholarship",
-        Component: AddScholarship,
+        element: (
+          <RoleBasedRoute allowedRoles={["admin", "moderator"]}>
+            <AddScholarship />
+          </RoleBasedRoute>
+        ),
       },
       {
         path: "Manage-Scholarship",
-        Component: ManageScholarship,
+        element: (
+          <RoleBasedRoute allowedRoles={["admin", "moderator"]}>
+            <ManageScholarship />
+          </RoleBasedRoute>
+        ),
       },
+
+      // === Admin-Only Routes ===
       {
         path: "Manage-Applied-Application",
-        Component: ManageAppliedApplication,
-      },
-      {
-        path: "Manage-Review",
-        Component: ManageReview,
+        element: (
+          <AdminRoute>
+            <ManageAppliedApplication />
+          </AdminRoute>
+        ),
       },
       {
         path: "Manage-Users",
-        Component: ManageUsers,
+        element: (
+          <AdminRoute>
+            <ManageUsers />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: "Manage-Review",
+        element: (
+          <AdminRoute>
+            <ManageReview />
+          </AdminRoute>
+        ),
       },
       {
         path: "makeAdmin",
-
         element: (
           <AdminRoute>
-            <MakeAdmin></MakeAdmin>
+            <MakeAdmin />
           </AdminRoute>
         ),
       },

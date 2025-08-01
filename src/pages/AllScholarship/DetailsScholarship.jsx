@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
 import {
   FaUniversity,
   FaTag,
@@ -18,6 +18,9 @@ import {
 
 const DetailsScholarship = () => {
   const scholarship = useLoaderData();
+  const navigate = useNavigate();
+
+  console.log(scholarship)
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const reviews = scholarship.reviews || [];
@@ -37,18 +40,28 @@ const DetailsScholarship = () => {
     </p>
   );
 
+  const handlePayment =(id)=>{
+     navigate(`/payment/${id}`);
+
+  }
+
   return (
     <div className="max-w-4xl my-6  mx-auto p-6  rounded-lg shadow-lg">
       {/* Scholarship Details */}
       <div className="flex flex-col md:flex-row items-center md:items-start gap-6 border-b pb-6 mb-6 border-purple-200">
         {/* University Image/Logo */}
-        <div className="flex-1">
-          <img
-            src={scholarship.universityImage || scholarship.universityLogo}
-            alt={scholarship.universityName}
-            className=" object-contain rounded-md shadow-md border border-purple-200"
-          />
-        </div>
+       <div className="flex-1">
+  {(scholarship.universityImage || scholarship.universityLogo) ? (
+    <img
+      src={scholarship.universityImage || scholarship.universityLogo}
+      alt={scholarship.universityName || "University Image"}
+      className="object-contain rounded-md shadow-md border border-purple-200"
+    />
+  ) : (
+    <p className="text-gray-400 italic">No university image available</p>
+  )}
+</div>
+
 
         {/* Details */}
         <div className="flex-1 text-gray-900 space-y-4">
@@ -109,7 +122,7 @@ const DetailsScholarship = () => {
           <button
             type="button"
             className="mt-4 flex items-center gap-2 px-6 py-2 bg-purple-200 text-purple-700 rounded hover:bg-purple-300 transition"
-            onClick={() => alert("Apply Scholarship clicked!")}
+            onClick={() => handlePayment(scholarship._id)}
           >
             <FaCheckCircle />
             Apply Scholarship

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import Swal from "sweetalert2";
 
 const AddScholarship = () => {
   const [formData, setFormData] = useState({
@@ -22,13 +23,11 @@ const AddScholarship = () => {
   const [imageUrl, setImageUrl] = useState("");
   const [uploading, setUploading] = useState(false);
 
-  // Handle form input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Handle image upload to imgbb
   const handleImageUpload = async (e) => {
     const image = e.target.files[0];
     const form = new FormData();
@@ -37,23 +36,32 @@ const AddScholarship = () => {
     setUploading(true);
     try {
       const res = await axios.post(
-        `https://api.imgbb.com/1/upload?key=${
-          import.meta.env.VITE_Imagebb_KEY
-        }`,
+        `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_Imagebb_KEY}`,
         form
       );
       setImageUrl(res.data.data.url);
     } catch (err) {
       console.error("Image upload failed:", err);
-      alert("Image upload failed");
+      Swal.fire({
+        icon: "error",
+        title: "Image Upload Failed",
+        text: "Please try again!",
+      });
     } finally {
       setUploading(false);
     }
   };
-  console.log(formData);
-  // Submit form
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!imageUrl) {
+      return Swal.fire({
+        icon: "warning",
+        title: "Image Required",
+        text: "Please upload an image before submitting.",
+      });
+    }
 
     const payload = {
       ...formData,
@@ -61,11 +69,43 @@ const AddScholarship = () => {
     };
 
     try {
-      await axios.post("http://localhost:5000/Scholarships", payload);
-      alert("Scholarship added successfully!");
+      await axios.post(
+        "https://scholarship-budge-server.vercel.app/scholarships",
+        payload
+      );
+
+      Swal.fire({
+        icon: "success",
+        title: "Success!",
+        text: "Scholarship added successfully!",
+        showConfirmButton: false,
+        timer: 2000,
+      });
+
+      setFormData({
+        scholarshipName: "",
+        universityName: "",
+        universityCountry: "",
+        universityCity: "",
+        universityRank: "",
+        subjectCategory: "",
+        scholarshipCategory: "",
+        degree: "",
+        tuitionFees: "",
+        applicationFees: "",
+        serviceCharge: "",
+        applicationDeadline: "",
+        postDate: "",
+        postedBy: "",
+      });
+      setImageUrl("");
     } catch (err) {
       console.error("Error submitting form:", err);
-      alert("Failed to submit form.");
+      Swal.fire({
+        icon: "error",
+        title: "Submission Failed",
+        text: "Failed to submit the scholarship. Please try again.",
+      });
     }
   };
 
@@ -78,11 +118,11 @@ const AddScholarship = () => {
         onSubmit={handleSubmit}
         className="grid grid-cols-1 md:grid-cols-2 gap-4"
       >
-        {/* Text Inputs */}
         <input
           type="text"
           name="scholarshipName"
           placeholder="Scholarship Name"
+          value={formData.scholarshipName}
           onChange={handleChange}
           className="input"
           required
@@ -91,6 +131,7 @@ const AddScholarship = () => {
           type="text"
           name="universityName"
           placeholder="University Name"
+          value={formData.universityName}
           onChange={handleChange}
           className="input"
           required
@@ -99,6 +140,7 @@ const AddScholarship = () => {
           type="text"
           name="universityCountry"
           placeholder="University Country"
+          value={formData.universityCountry}
           onChange={handleChange}
           className="input"
           required
@@ -107,6 +149,7 @@ const AddScholarship = () => {
           type="text"
           name="universityCity"
           placeholder="University City"
+          value={formData.universityCity}
           onChange={handleChange}
           className="input"
           required
@@ -115,14 +158,15 @@ const AddScholarship = () => {
           type="number"
           name="universityRank"
           placeholder="University World Rank"
+          value={formData.universityRank}
           onChange={handleChange}
           className="input"
           required
         />
 
-        {/* Dropdowns */}
         <select
           name="subjectCategory"
+          value={formData.subjectCategory}
           onChange={handleChange}
           className="input"
           required
@@ -135,6 +179,7 @@ const AddScholarship = () => {
 
         <select
           name="scholarshipCategory"
+          value={formData.scholarshipCategory}
           onChange={handleChange}
           className="input"
           required
@@ -147,6 +192,7 @@ const AddScholarship = () => {
 
         <select
           name="degree"
+          value={formData.degree}
           onChange={handleChange}
           className="input"
           required
@@ -157,11 +203,11 @@ const AddScholarship = () => {
           <option value="Masters">Masters</option>
         </select>
 
-        {/* Fees and Dates */}
         <input
           type="number"
           name="tuitionFees"
           placeholder="Tuition Fees (optional)"
+          value={formData.tuitionFees}
           onChange={handleChange}
           className="input"
         />
@@ -169,6 +215,7 @@ const AddScholarship = () => {
           type="number"
           name="applicationFees"
           placeholder="Application Fees"
+          value={formData.applicationFees}
           onChange={handleChange}
           className="input"
           required
@@ -177,6 +224,7 @@ const AddScholarship = () => {
           type="number"
           name="serviceCharge"
           placeholder="Service Charge"
+          value={formData.serviceCharge}
           onChange={handleChange}
           className="input"
           required
@@ -185,6 +233,7 @@ const AddScholarship = () => {
           type="date"
           name="applicationDeadline"
           placeholder="Application Deadline"
+          value={formData.applicationDeadline}
           onChange={handleChange}
           className="input"
           required
@@ -193,6 +242,7 @@ const AddScholarship = () => {
           type="date"
           name="postDate"
           placeholder="Post Date"
+          value={formData.postDate}
           onChange={handleChange}
           className="input"
           required
@@ -201,12 +251,12 @@ const AddScholarship = () => {
           type="email"
           name="postedBy"
           placeholder="Posted User Email"
+          value={formData.postedBy}
           onChange={handleChange}
           className="input"
           required
         />
 
-        {/* Image Upload */}
         <div className="flex flex-col col-span-full">
           <label className="font-medium mb-1">University Logo/Image</label>
           <input
@@ -227,7 +277,6 @@ const AddScholarship = () => {
           )}
         </div>
 
-        {/* Submit Button */}
         <button
           type="submit"
           className="col-span-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded"

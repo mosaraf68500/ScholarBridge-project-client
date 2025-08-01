@@ -28,15 +28,11 @@ const Navbar = () => {
 
       {user && (
         <>
-          <li>
-            <NavLink to="/userdeshboard">User Dashboard</NavLink>
-          </li>
+          
           <li>
             <NavLink to="/dashboardLayout"> Dashboard</NavLink>
           </li>
-          <li>
-            <NavLink to="/admin-Login">Admin Dashboard</NavLink>
-          </li>
+          
         </>
       )}
     </>

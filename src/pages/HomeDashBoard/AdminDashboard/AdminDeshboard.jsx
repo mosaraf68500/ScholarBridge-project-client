@@ -1,5 +1,6 @@
 import React, { useContext } from "react";
 import { AuthContex } from "../../../Contex/AuthContex";
+import AdminDashboardChart from "../../DashBoardUser/AdminDashboardChart/AdminDashboardChart";
 
 const AdminDeshboard = () => {
   const { user } = useContext(AuthContex);
@@ -33,6 +34,8 @@ const AdminDeshboard = () => {
       <div className="p-6">
        
         <p className="text-gray-600">Admin dashboard content goes here...</p>
+
+        <AdminDashboardChart></AdminDashboardChart>
       </div>
     </div>
   );

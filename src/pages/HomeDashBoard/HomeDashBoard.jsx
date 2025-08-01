@@ -6,20 +6,24 @@ import Forbidden from "../forbidden/Forbidden";
 
 import DashBoardUser from "../DashBoardUser/DashBoardUser";
 import AdminDeshboard from "./AdminDashboard/AdminDeshboard";
+import ModeratorDashboard from "../../ModeratorDashboard/ModeratorDashboard";
+
 
 const HomeDashBoard = () => {
   const { role, roleLoading } = useUserRole();
 
   if (roleLoading) {
-    return <Loading></Loading>;
+    return <Loading />;
   }
 
   if (role === "user") {
-    return <DashBoardUser></DashBoardUser>;
+    return <DashBoardUser />;
   } else if (role === "admin") {
-    return<AdminDeshboard></AdminDeshboard>
+    return <AdminDeshboard />;
+  } else if (role === "moderator") {
+    return <ModeratorDashboard />; 
   } else {
-    return <Forbidden></Forbidden>;
+    return <Forbidden />;
   }
 };
 

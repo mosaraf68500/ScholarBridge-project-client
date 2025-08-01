@@ -9,10 +9,12 @@ const TopScholarships = () => {
   useEffect(() => {
     const fetchScholarships = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/find-all-scholarship");
+        const response = await axios.get(
+          "https://scholarship-budge-server.vercel.app/find-all-scholarship"
+        );
         const allData = response.data;
 
-        const cleaned = allData.map(item => ({
+        const cleaned = allData.map((item) => ({
           ...item,
           applicationFees: parseFloat(item.applicationFees || "0"),
           postDate: new Date(item.postDate),
@@ -67,12 +69,29 @@ const TopScholarships = () => {
                 <h3 className="text-lg font-semibold text-gray-800 mb-1">
                   🎓 {scholarship.universityName}
                 </h3>
-                <p>🏷️ <strong>Category:</strong> {scholarship.scholarshipCategory}</p>
-                <p>🌍 <strong>Location:</strong> {scholarship.universityCountry}, {scholarship.universityCity}</p>
-                <p>📅 <strong>Deadline:</strong> {scholarship.applicationDeadline}</p>
-                <p>📚 <strong>Subject:</strong> {scholarship.subjectCategory}</p>
-                <p>💰 <strong>Application Fees:</strong> ${scholarship.applicationFees}</p>
-                <p>⭐ <strong>Rating:</strong> {getAverageRating(scholarship.ratings)}</p>
+                <p>
+                  🏷️ <strong>Category:</strong>{" "}
+                  {scholarship.scholarshipCategory}
+                </p>
+                <p>
+                  🌍 <strong>Location:</strong> {scholarship.universityCountry},{" "}
+                  {scholarship.universityCity}
+                </p>
+                <p>
+                  📅 <strong>Deadline:</strong>{" "}
+                  {scholarship.applicationDeadline}
+                </p>
+                <p>
+                  📚 <strong>Subject:</strong> {scholarship.subjectCategory}
+                </p>
+                <p>
+                  💰 <strong>Application Fees:</strong> $
+                  {scholarship.applicationFees}
+                </p>
+                <p>
+                  ⭐ <strong>Rating:</strong>{" "}
+                  {getAverageRating(scholarship.ratings)}
+                </p>
                 <div className="pt-3">
                   <Link
                     to={`/details/${scholarship._id}`}

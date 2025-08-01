@@ -1,10 +1,9 @@
-
 import React, { useContext, useState } from "react";
 import Swal from "sweetalert2";
 
 import Lottie from "lottie-react";
 
-import loginLottie from  "../assets/lottie/loginLottie.json";
+import loginLottie from "../assets/lottie/loginLottie.json";
 import { GiOpenBook } from "react-icons/gi";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import SocialLogin from "./SocialLogin";
@@ -16,7 +15,7 @@ const Login = () => {
   const { SingInUser } = useContext(AuthContex);
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
-  const location=useLocation();
+  const location = useLocation();
 
   const handeLoginForm = (e) => {
     e.preventDefault();
@@ -29,7 +28,7 @@ const Login = () => {
 
     SingInUser(email, password)
       .then((result) => {
-         navigate( location?.state|| "/");
+        navigate(location?.state || "/");
         if (result.user) {
           Swal.fire({
             position: "top-end",
@@ -77,7 +76,11 @@ const Login = () => {
           <div className="card-body">
             <div className="text-start mb-4">
               <div className="flex justify-center items-center gap-2 mb-2">
-                <GraduationCap size={18} lg:size={28} className="h-8 w-8 text-primary" />
+                <GraduationCap
+                  size={18}
+                  lg:size={28}
+                  className="h-8 w-8 text-primary"
+                />
                 <Link to="/" className="text-xl text-gray-700 font-bold">
                   ScholarBridge
                 </Link>
@@ -114,7 +117,11 @@ const Login = () => {
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute top-3 right-3 text-gray-600"
                     >
-                      {showPassword ? <FaEyeSlash size={20} className="text-[#935EEF]"/> : <FaEye size={20} className="text-[#935EEF]" />}
+                      {showPassword ? (
+                        <FaEyeSlash size={20} className="text-[#935EEF]" />
+                      ) : (
+                        <FaEye size={20} className="text-[#935EEF]" />
+                      )}
                     </button>
                   </div>
                 </div>
@@ -125,12 +132,19 @@ const Login = () => {
                   </a>
                 </div>
                 <button className="btn w-full mt-2 bg-[#935EEF] hover:bg-[#9177bc] text-white border-none rounded-lg">
-                 Login
+                  Login
                 </button>
               </fieldset>
-              
             </form>
             <SocialLogin></SocialLogin>
+            <div>
+              <p>
+                Don't have an account?
+                <Link className="text-blue-500 underline" to="/register">
+                  Register
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
       </div>

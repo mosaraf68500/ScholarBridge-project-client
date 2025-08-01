@@ -12,6 +12,7 @@ import {
   FaUsersCog,
   FaStarHalfAlt,
 } from "react-icons/fa";
+
 import useUserRole from "../../Hooks/UseUserRole";
 
 const DashboardLayout = () => {
@@ -19,14 +20,17 @@ const DashboardLayout = () => {
 
   const baseLinkClasses =
     "flex items-center gap-3 px-4 py-2 rounded-lg font-medium transition-colors duration-200 hover:bg-sky-100";
-
   const activeLinkClasses = "bg-sky-200 text-sky-800";
+
+  const isAdmin = role === "admin";
+  const isModerator = role === "moderator";
+  const isAdminOrModerator = isAdmin || isModerator;
 
   return (
     <div className="drawer lg:drawer-open">
       <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
       <div className="drawer-content flex flex-col">
-        {/* Topbar for mobile */}
+        {/* Mobile Topbar */}
         <div className="navbar bg-base-300 w-full lg:hidden">
           <div className="flex-none">
             <label htmlFor="my-drawer-2" className="btn btn-square btn-ghost">
@@ -58,7 +62,7 @@ const DashboardLayout = () => {
       <div className="drawer-side">
         <label htmlFor="my-drawer-2" className="drawer-overlay"></label>
         <ul className="menu w-80 min-h-full bg-base-200 text-base-content p-4 space-y-1 overflow-y-auto">
-          {/* Common Links */}
+          {/* Common User Links */}
           <li>
             <NavLink
               to="/dashboardLayout"
@@ -107,23 +111,66 @@ const DashboardLayout = () => {
             </NavLink>
           </li>
 
-          {/* Rider Links */}
-          {!roleLoading && role === "rider" && (
-            <li>
-              <NavLink
-                to="/dashboardLayout/pending-deliveries"
-                className={({ isActive }) =>
-                  `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
-                }
-              >
-                <FaTasks />
-                Pending Deliveries
-              </NavLink>
-            </li>
+          {/* Common for Admin and Moderator */}
+          {!roleLoading && isAdminOrModerator && (
+            <>
+              <li>
+                <NavLink
+                  to="/dashboardLayout/Manage-Scholarship"
+                  className={({ isActive }) =>
+                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+                  }
+                >
+                  <FaClipboardList />
+                  Manage Scholarships
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink
+                  to="/dashboardLayout/add-scholarship"
+                  className={({ isActive }) =>
+                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+                  }
+                >
+                  <FaGraduationCap />
+                  Add Scholarship
+                </NavLink>
+              </li>
+            </>
           )}
 
-          {/* Admin Links */}
-          {!roleLoading && role === "admin" && (
+          {/* Moderator Only */}
+          {!roleLoading && isModerator && (
+            <>
+              <li>
+                <NavLink
+                  to="/dashboardLayout/all-reviews"
+                  className={({ isActive }) =>
+                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+                  }
+                >
+                  <FaStarHalfAlt />
+                  All Reviews
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink
+                  to="/dashboardLayout/all-applied-scholarships"
+                  className={({ isActive }) =>
+                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+                  }
+                >
+                  <FaClipboardList />
+                  All Applied Scholarships
+                </NavLink>
+              </li>
+            </>
+          )}
+
+          {/* Admin Only */}
+          {!roleLoading && isAdmin && (
             <>
               <li>
                 <NavLink
@@ -139,31 +186,7 @@ const DashboardLayout = () => {
 
               <li>
                 <NavLink
-                  to="/dashboardLayout/add-scholarship"
-                  className={({ isActive }) =>
-                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
-                  }
-                >
-                  <FaGraduationCap />
-                  Add Scholarship
-                </NavLink>
-              </li>
-
-              <li>
-                <NavLink
-                  to="/dashboardLayout/Manage-Scholarship"
-                  className={({ isActive }) =>
-                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
-                  }
-                >
-                  <FaClipboardList />
-                  Manage Scholarship
-                </NavLink>
-              </li>
-
-              <li>
-                <NavLink
-                  to="/dashboardLayout/Manage-Applied-Application"
+                  to="/dashboardLayout/manage-applied-applications"
                   className={({ isActive }) =>
                     `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
                   }
@@ -175,7 +198,7 @@ const DashboardLayout = () => {
 
               <li>
                 <NavLink
-                  to="/dashboardLayout/Manage-Users"
+                  to="/dashboardLayout/manage-users"
                   className={({ isActive }) =>
                     `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
                   }
@@ -187,7 +210,7 @@ const DashboardLayout = () => {
 
               <li>
                 <NavLink
-                  to="/dashboardLayout/Manage-Review"
+                  to="/dashboardLayout/manage-reviews"
                   className={({ isActive }) =>
                     `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
                   }
