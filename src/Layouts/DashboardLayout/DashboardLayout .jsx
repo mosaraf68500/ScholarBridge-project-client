@@ -157,7 +157,7 @@ const DashboardLayout = () => {
 
               <li>
                 <NavLink
-                  to="/dashboardLayout/all-applied-scholarships"
+                  to="/dashboardLayout/Manage-Applied-scholarship"
                   className={({ isActive }) =>
                     `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
                   }

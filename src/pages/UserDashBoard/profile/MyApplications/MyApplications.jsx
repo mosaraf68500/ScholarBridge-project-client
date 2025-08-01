@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import Swal from "sweetalert2";
 import ReviewModal from "./ReviewModal/ReviewModal";
-
 import { FaEye, FaEdit, FaTimesCircle, FaStar } from "react-icons/fa";
 import axios from "axios";
 import EditModal from "./EditModal";
@@ -11,21 +10,20 @@ const MyApplications = () => {
   const navigate = useNavigate();
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
+
   const [selectedApp, setSelectedApp] = useState(null);
   const [showModal, setShowModal] = useState(false);
 
   const [showEditModal, setShowEditModal] = useState(false);
   const [editApp, setEditApp] = useState(null);
-  console.log(editApp)
 
+  // ✅ Load applications on mount
   useEffect(() => {
     setLoading(true);
     axios
       .get(`https://scholarship-budge-server.vercel.app/applied-scholarships`)
       .then((res) => {
         setApplications(res.data || []);
-        console.log(setApplications)
-        
       })
       .catch((err) => {
         console.error("Error loading applications:", err);
@@ -34,10 +32,12 @@ const MyApplications = () => {
       .finally(() => setLoading(false));
   }, []);
 
+  // ✅ Navigate to details page
   const handleDetails = (app) => {
     navigate(`/details/${app._id}`);
   };
 
+  // ✅ Open edit modal
   const handleEdit = (app) => {
     if (app.status !== "pending") {
       Swal.fire(
@@ -51,6 +51,7 @@ const MyApplications = () => {
     setShowEditModal(true);
   };
 
+  // ✅ Submit updated application
   const handleEditSubmit = (updatedData) => {
     axios
       .put(
@@ -70,6 +71,7 @@ const MyApplications = () => {
       );
   };
 
+  // ✅ Cancel application
   const handleCancel = (app) => {
     if (app.status !== "pending") {
       Swal.fire(
@@ -99,7 +101,7 @@ const MyApplications = () => {
               "success"
             );
             setApplications((prev) =>
-              prev.filter((a) => a._id !== app._id) // ✅ Row remove
+              prev.filter((a) => a._id !== app._id)
             );
           })
           .catch(() =>
@@ -109,9 +111,25 @@ const MyApplications = () => {
     });
   };
 
+  // ✅ Open review modal
   const handleReview = (app) => {
     setSelectedApp(app);
     setShowModal(true);
+  };
+
+  // ✅ Submit review to server (⭐️ Added)
+  const handleReviewSubmit = (appId, reviewText) => {
+    axios
+      .post(
+        `https://scholarship-budge-server.vercel.app/reviews`,
+        { review: reviewText }
+      )
+      .then(() => {
+        Swal.fire("Thank you!", "Review submitted successfully.", "success");
+      })
+      .catch(() => {
+        Swal.fire("Error", "Failed to submit review.", "error");
+      });
   };
 
   return (
@@ -208,10 +226,12 @@ const MyApplications = () => {
         </div>
       )}
 
+      {/* ✅ Review Modal with onSubmitReview prop added */}
       <ReviewModal
         isOpen={showModal}
         onClose={() => setShowModal(false)}
         app={selectedApp}
+        onSubmitReview={handleReviewSubmit} // ⭐️ এই লাইনে ফাংশন পাঠানো হয়েছে
       />
 
       <EditModal

@@ -32,6 +32,7 @@ import PrivateRoutes from "../Private/PrivateRoutes";
 import AdminRoute from "../Private/AdminRoute";
 import RoleBasedRoute from "../pages/DashBoard/RoleBasedRoute";
 import Payment from "../Payment/Payment";
+import AllApplyedScholarship from "../pages/UserDashBoard/AllApplyedScholarship/AllApplyedScholarship";
 // import RoleBasedRoute from "../Private/RoleBasedRoute"; // ✅ newly added
 
 export const router = createBrowserRouter([
@@ -146,18 +147,28 @@ export const router = createBrowserRouter([
         ),
       },
 
+      {
+        path: "Manage-Applied-scholarship",
+        loader: () =>
+          fetch(
+            "https://scholarship-budge-server.vercel.app/applied-scholarships"
+          ).then((res) => res.json()),
+        element: <AllApplyedScholarship></AllApplyedScholarship>
+      },
+
       // === Admin-Only Routes ===
       {
-  path: "Manage-Applied-Application",
-  loader: () =>
-  fetch("https://scholarship-budge-server.vercel.app/applied-scholarships")
-    .then((res) => res.json()),
-  element: (
-    <AdminRoute>
-      <ManageAppliedApplication />
-    </AdminRoute>
-  ),
-},
+        path: "Manage-Applied-Application",
+        loader: () =>
+          fetch(
+            "https://scholarship-budge-server.vercel.app/applied-scholarships"
+          ).then((res) => res.json()),
+        element: (
+          <AdminRoute>
+            <ManageAppliedApplication />
+          </AdminRoute>
+        ),
+      },
 
       {
         path: "Manage-Users",
