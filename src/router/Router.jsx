@@ -148,13 +148,17 @@ export const router = createBrowserRouter([
 
       // === Admin-Only Routes ===
       {
-        path: "Manage-Applied-Application",
-        element: (
-          <AdminRoute>
-            <ManageAppliedApplication />
-          </AdminRoute>
-        ),
-      },
+  path: "Manage-Applied-Application",
+  loader: () =>
+  fetch("https://scholarship-budge-server.vercel.app/applied-scholarships")
+    .then((res) => res.json()),
+  element: (
+    <AdminRoute>
+      <ManageAppliedApplication />
+    </AdminRoute>
+  ),
+},
+
       {
         path: "Manage-Users",
         element: (

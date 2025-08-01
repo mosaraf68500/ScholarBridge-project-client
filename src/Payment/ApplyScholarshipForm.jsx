@@ -48,6 +48,9 @@ const ApplyScholarshipForm = ({ transactionId }) => {
       transactionId,
       appliedDate: new Date(),
       status: "paid",
+      Application:scholarship.applicationFees,
+        Service:scholarship.serviceCharge,
+
       university: scholarship.universityName,
       category: scholarship.category,
       subjectCategory: scholarship.subjectCategory,

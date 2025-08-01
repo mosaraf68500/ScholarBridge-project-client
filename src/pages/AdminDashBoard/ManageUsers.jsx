@@ -4,35 +4,63 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Swal from "sweetalert2";
 
+const API_BASE = "https://scholarship-budge-server.vercel.app";
+
 const ManageUsers = () => {
   const [users, setUsers] = useState([]);
   const [filteredRole, setFilteredRole] = useState("all");
   const [searchEmail, setSearchEmail] = useState("");
 
-  // Fetch all users on component mount
-  useEffect(() => {
-    fetchUsers();
-  }, []);
+  // Helper to get token from localStorage
+  const getToken = () => localStorage.getItem("access-token");
 
+  // Generic axios config with fresh token header
+  const getAuthConfig = () => {
+    const token = getToken();
+    if (!token) {
+      toast.error("Unauthorized: No access token found. Please login.");
+      return null;
+    }
+    return {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+  };
+
+  // Fetch all users
   const fetchUsers = async () => {
+    const config = getAuthConfig();
+    if (!config) return;
+
     try {
-      const res = await axios.get(
-        "https://scholarship-budge-server.vercel.app/users"
-      );
+      const res = await axios.get(`${API_BASE}/users`, config);
       setUsers(res.data);
     } catch (error) {
       console.error("Error fetching users:", error);
-      toast.error("Failed to fetch users");
+      if (error.response?.status === 401) {
+        toast.error("Unauthorized access. Please login again.");
+      } else {
+        toast.error("Failed to fetch users");
+      }
     }
   };
+
+  useEffect(() => {
+    fetchUsers();
+  }, []);
 
   // Search users by email
   const handleSearch = async () => {
     if (!searchEmail.trim()) return fetchUsers();
 
+    const config = getAuthConfig();
+    if (!config) return;
+
     try {
       const res = await axios.get(
-        `https://scholarship-budge-server.vercel.app/users/search?email=${encodeURIComponent( searchEmail )}`
+        `${API_BASE}/users/search?email=${encodeURIComponent(searchEmail)}`,
+        config
       );
       setUsers(res.data);
       if (res.data.length > 0) {
@@ -42,21 +70,24 @@ const ManageUsers = () => {
       }
     } catch (error) {
       console.error("Search error:", error);
-      toast.error("Search failed");
+      if (error.response?.status === 401) {
+        toast.error("Unauthorized access. Please login again.");
+      } else {
+        toast.error("Search failed");
+      }
     }
   };
 
   // Change user role
   const handleRoleChange = async (userId, newRole) => {
+    const config = getAuthConfig();
+    if (!config) return;
+
     try {
       const res = await axios.patch(
-        `https://scholarship-budge-server.vercel.app/users/${userId}/role`,
+        `${API_BASE}/users/${userId}/role`,
         { role: newRole },
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("access-token")}`,
-          },
-        }
+        config
       );
       if (res.data.success) {
         toast.success("Role updated successfully");
@@ -66,12 +97,19 @@ const ManageUsers = () => {
       }
     } catch (error) {
       console.error("Failed to update role:", error);
-      toast.error("Failed to update role");
+      if (error.response?.status === 401) {
+        toast.error("Unauthorized access. Please login again.");
+      } else {
+        toast.error("Failed to update role");
+      }
     }
   };
 
   // Delete user function with SweetAlert confirmation and toast feedback
   const handleDelete = (userId) => {
+    const config = getAuthConfig();
+    if (!config) return;
+
     Swal.fire({
       title: "Are you sure?",
       text: "Do you want to delete this user?",
@@ -81,15 +119,7 @@ const ManageUsers = () => {
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
-          const res = await axios.delete(
-            `https://scholarship-budge-server.vercel.app/users/${userId}`,
-            {
-              headers: {
-                Authorization: `Bearer ${localStorage.getItem("access-token")}`,
-              },
-            }
-          );
-
+          const res = await axios.delete(`${API_BASE}/users/${userId}`, config);
           if (res.data.success) {
             setUsers((prevUsers) =>
               prevUsers.filter((user) => user._id !== userId)
@@ -100,7 +130,11 @@ const ManageUsers = () => {
           }
         } catch (error) {
           console.error("Delete failed:", error);
-          toast.error("Delete failed. Try again.");
+          if (error.response?.status === 401) {
+            toast.error("Unauthorized access. Please login again.");
+          } else {
+            toast.error("Delete failed. Try again.");
+          }
         }
       }
     });
