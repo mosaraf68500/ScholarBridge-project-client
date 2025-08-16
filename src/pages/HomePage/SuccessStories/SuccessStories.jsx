@@ -45,7 +45,7 @@ const SuccessStories = () => {
           {stories.map((story) => (
             <div
               key={story.id}
-              className="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition"
+              className="bg-[#0E2A46] text-white p-6 rounded-xl shadow-md hover:shadow-xl transition"
             >
               <div className="flex flex-col items-center text-center">
                 <img
@@ -53,14 +53,14 @@ const SuccessStories = () => {
                   alt={story.name}
                   className="w-20 h-20 rounded-full mb-4 object-cover border-2 border-[#22A3D1]"
                 />
-                <h3 className="text-xl font-semibold text-gray-800">
+                <h3 className="text-xl font-semibold ">
                   {story.name}
                 </h3>
-                <p className="text-sm text-gray-500">{story.country}</p>
-                <p className="text-sm text-gray-500 mb-3 italic">
+                <p className="text-sm text-[#22A3D1] ">{story.country}</p>
+                <p className="text-sm  mb-3 italic">
                   {story.university}
                 </p>
-                <p className="text-gray-700 text-sm">{story.message}</p>
+                <p className="text-sm">{story.message}</p>
               </div>
             </div>
           ))}
