@@ -21,13 +21,13 @@ const Footer = () => {
         
         {/* About */}
         <div className="transition duration-500 hover:scale-[1.01]">
-          <h2 className="text-xl font-bold mb-4 text-[#935EEF]">ScholarBridge</h2>
+          <h2 className="text-xl font-bold mb-4 text-[#0AB99D]">ScholarBridge</h2>
           <p className="text-gray-300 text-sm leading-relaxed">
             Your trusted platform to find, apply, and manage scholarships and global opportunities.
           </p>
           <div className="mt-4 space-y-2 text-sm">
             <div className="flex items-center gap-2">
-              <span className="text-[#935EEF] text-xl">📞</span>
+              <span className="text-[#0AB99D] text-xl">📞</span>
               <span className="font-medium">+8801783176838</span>
             </div>
             <div className="flex items-center gap-2">
@@ -62,7 +62,7 @@ const Footer = () => {
                 key={index}
                 className="flex items-center gap-2 cursor-pointer hover:text-[#935EEF] transition-all duration-300 hover:translate-x-1"
               >
-                <CircleArrowRight size={18} className="text-[#935EEF]" />
+                <CircleArrowRight size={18} className="text-[#0AB99D]" />
                 {item}
               </li>
             ))}
@@ -73,16 +73,16 @@ const Footer = () => {
         <div className="transition duration-500 hover:scale-[1.01]">
           <h2 className="text-xl font-semibold mb-4">Contact Us</h2>
           <ul className="space-y-4 text-gray-300 text-sm">
-            <li className="flex items-start gap-3 hover:text-[#935EEF] transition duration-300">
-              <Mail size={18} className="text-[#935EEF]" />
+            <li className="flex items-start gap-3 hover:text-[#0AB99D] transition duration-300">
+              <Mail size={18} className="text-[#0AB99D]" />
               <span>mosaraf.cse8.bu@gmail.com</span>
             </li>
-            <li className="flex items-start gap-3 hover:text-[#935EEF] transition duration-300">
-              <Phone size={18} className="text-[#935EEF]" />
+            <li className="flex items-start gap-3 hover:text-[#0AB99D] transition duration-300">
+              <Phone size={18} className="text-[#0AB99D]" />
               <span>+8801873176838</span>
             </li>
-            <li className="flex items-start gap-3 hover:text-[#935EEF] transition duration-300">
-              <MapPin size={18} className="text-[#935EEF]" />
+            <li className="flex items-start gap-3 hover:text-[#0AB99D] transition duration-300">
+              <MapPin size={18} className="text-[#0AB99D]" />
               <span>University of Barishal, Barishal, Bangladesh</span>
             </li>
           </ul>
@@ -92,7 +92,7 @@ const Footer = () => {
       {/* Footer Bottom Bar */}
       <div className="border-t border-gray-700 py-4 px-6 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400 animate-fadeIn delay-200">
         <p className="mb-2 md:mb-0 text-center md:text-left">
-          © 2025 <span className="text-[#935EEF] font-semibold">ScholarBridge</span> — Designed by Mosaraf Hossen
+          © 2025 <span className="text-[#0AB99D] font-semibold">ScholarBridge</span> — Designed by Mosaraf Hossen
         </p>
         <div className="flex gap-3">
           {[FaInstagram, FaFacebook, FaTwitter, FaLinkedinIn, FaGithub].map((Icon, idx) => (

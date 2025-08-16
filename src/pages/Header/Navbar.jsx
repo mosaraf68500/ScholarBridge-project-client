@@ -75,9 +75,9 @@ const Navbar = () => {
           <GraduationCap
             size={18}
             lg:size={28}
-            className="h-8 w-8 text-primary"
+            className="h-8 w-8 text-[#22A3D1]"
           />
-          <Link to="/" className="text-md lg:text-xl text-gray-700 font-bold ">
+          <Link to="/" className="text-md lg:text-xl text-[#22A3D1] font-bold ">
             ScholarBridge
           </Link>
         </div>
