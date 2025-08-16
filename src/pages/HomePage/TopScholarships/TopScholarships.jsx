@@ -1,6 +1,15 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router";
+import {
+  GraduationCap,
+  Tag,
+  MapPin,
+  Calendar,
+  BookOpen,
+  DollarSign,
+  Star,
+} from "lucide-react";
 
 const TopScholarships = () => {
   const [scholarships, setScholarships] = useState([]);
@@ -46,56 +55,66 @@ const TopScholarships = () => {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-4 py-10">
-      <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-8">
+    <section className="max-w-7xl mx-auto px-4 py-12">
+      <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-10">
         Top Scholarships
       </h2>
 
       {loading ? (
         <p className="text-center text-gray-500">Loading scholarships...</p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {scholarships.map((scholarship) => (
             <div
               key={scholarship._id}
-              className="bg-white shadow-md rounded-lg overflow-hidden "
+              className="bg-white shadow-lg rounded-xl overflow-hidden hover:shadow-2xl transition-shadow duration-300"
             >
               <img
                 src={scholarship.universityLogo || scholarship.image}
                 alt={scholarship.universityName}
-                className="w-full h-48 object-cover"
+                className="w-full h-52 object-cover"
               />
-              <div className="p-4 space-y-1 text-sm text-gray-700">
-                <h3 className="text-lg font-semibold text-gray-800 mb-1">
-                  🎓 {scholarship.universityName}
+              <div className="p-5 space-y-2">
+                <h3 className="text-xl font-semibold text-gray-800 flex items-center gap-2">
+                  <GraduationCap className="w-5 h-5 text-[#22A3D1]" />{" "}
+                  {scholarship.universityName}
                 </h3>
-                <p>
-                  🏷️ <strong>Category:</strong>{" "}
-                  {scholarship.scholarshipCategory}
+
+                {/* <p className="flex items-center gap-2 text-gray-600">
+                  <Tag className="w-4 h-4 text-[#22A3D1]" />{" "}
+                  <strong>Category:</strong> {scholarship.scholarshipCategory}
+                </p> */}
+
+                {/* <p className="flex items-center gap-2 text-gray-600">
+                  <MapPin className="w-4 h-4 text-[#22A3D1]" />{" "}
+                  <strong>Location:</strong> {scholarship.universityCity},{" "}
+                  {scholarship.universityCountry}
+                </p> */}
+
+                <p className="flex items-center gap-2 text-gray-600">
+                  <Calendar className="w-4 h-4 text-[#22A3D1]" />{" "}
+                  <strong>Deadline:</strong> {scholarship.applicationDeadline}
                 </p>
-                <p>
-                  🌍 <strong>Location:</strong> {scholarship.universityCountry},{" "}
-                  {scholarship.universityCity}
+
+                <p className="flex items-center gap-2 text-gray-600">
+                  <BookOpen className="w-4 h-4 text-[#22A3D1]" />{" "}
+                  <strong>Subject:</strong> {scholarship.subjectCategory}
                 </p>
-                <p>
-                  📅 <strong>Deadline:</strong>{" "}
-                  {scholarship.applicationDeadline}
+
+                <p className="flex items-center gap-2 text-gray-600">
+                  <DollarSign className="w-4 h-4 text-[#22A3D1]" />{" "}
+                  <strong>Application Fees:</strong> ${scholarship.applicationFees}
                 </p>
-                <p>
-                  📚 <strong>Subject:</strong> {scholarship.subjectCategory}
-                </p>
-                <p>
-                  💰 <strong>Application Fees:</strong> $
-                  {scholarship.applicationFees}
-                </p>
-                <p>
-                  ⭐ <strong>Rating:</strong>{" "}
-                  {getAverageRating(scholarship.ratings)}
-                </p>
+
+                {/* <p className="flex items-center gap-2 text-gray-600">
+                  <Star className="w-4 h-4 text-[#22A3D1]" />{" "}
+                  <strong>Rating:</strong> {getAverageRating(scholarship.ratings)}
+                </p> */}
+
                 <div className="pt-3">
                   <Link
                     to={`/details/${scholarship._id}`}
-                    className="inline-block px-4 py-2 bg-green-500 hover:bg-green-600 text-white font-medium rounded-md"
+                    className="inline-block w-full text-center px-4 py-2 bg-[#22A3D1] hover:bg-[#1d8bb8] text-white font-medium rounded-md transition-colors duration-300"
                   >
                     View Details →
                   </Link>
@@ -107,10 +126,10 @@ const TopScholarships = () => {
       )}
 
       {/* All Scholarship Button */}
-      <div className="mt-10 text-center">
+      <div className="mt-12 text-center">
         <Link
           to="/allScholarship"
-          className="px-6 py-2 bg-green-500 hover:bg-green-600 text-white font-medium rounded-md"
+          className="px-8 py-3 bg-[#22A3D1] hover:bg-[#1d8bb8] text-white font-semibold rounded-lg transition-colors duration-300"
         >
           View All Scholarships
         </Link>
