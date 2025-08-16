@@ -1,22 +1,21 @@
 import React, { useState } from "react";
 import { useLoaderData } from "react-router";
 import ScholarshipCard from "./ScholarshipCard";
+import { motion } from "framer-motion";
 
 const AllScholarship = () => {
   const scholarships = useLoaderData();
-
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredData, setFilteredData] = useState(scholarships || []);
 
-  // Pagination states
+  // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
 
-  // Handle Search
   const handleSearch = () => {
     if (!searchTerm.trim()) {
       setFilteredData(scholarships);
-      setCurrentPage(1); // reset to first page
+      setCurrentPage(1);
       return;
     }
 
@@ -29,59 +28,67 @@ const AllScholarship = () => {
     );
 
     setFilteredData(filtered);
-    setCurrentPage(1); // reset to first page after search
+    setCurrentPage(1);
   };
 
-  // Pagination logic
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = filteredData.slice(indexOfFirstItem, indexOfLastItem);
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
 
-  const handlePageChange = (pageNumber) => {
-    setCurrentPage(pageNumber);
-  };
-
   return (
-    <div className="p-6">
+    <div className="w-full max-w-7xl mx-auto p-6 space-y-8">
       {/* Search Box */}
-      <div className="my-10 flex flex-col justify-center sm:flex-row items-center gap-3">
+      <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
         <input
           type="text"
           placeholder="Search by scholarship, university or degree"
-          className="w-full sm:w-96 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
+          className="w-full sm:w-96 px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A3D1] shadow-sm transition hover:scale-105"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
         <button
           onClick={handleSearch}
-          className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition"
+          className="px-6 py-3 bg-[#22A3D1] text-white rounded-lg hover:bg-[#1b8bb8] shadow-md transition font-medium"
         >
           Search
         </button>
       </div>
 
       {/* Scholarships Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <motion.div
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
         {Array.isArray(currentItems) && currentItems.length > 0 ? (
           currentItems.map((scholar, index) => (
-            <ScholarshipCard key={scholar._id || index} scholar={scholar} />
+            <motion.div
+              key={scholar._id || index}
+              whileHover={{ scale: 1.03 }}
+              className="transition"
+            >
+              <ScholarshipCard scholar={scholar} />
+            </motion.div>
           ))
         ) : (
-          <p className="text-center text-red-500 col-span-3">No data found</p>
+          <p className="text-center text-red-500 col-span-3">
+            No scholarships found.
+          </p>
         )}
-      </div>
+      </motion.div>
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex justify-center mt-8 gap-2 flex-wrap">
+        <div className="flex justify-center mt-6 gap-2 flex-wrap">
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
             <button
               key={page}
-              onClick={() => handlePageChange(page)}
-              className={`px-3 py-1 border rounded ${
+              onClick={() => setCurrentPage(page)}
+              className={`px-4 py-2 rounded-md border font-medium transition ${
                 page === currentPage
-                  ? "bg-purple-600 text-white"
+                  ? "bg-[#22A3D1] text-white shadow-md"
                   : "bg-gray-200 hover:bg-gray-300"
               }`}
             >
