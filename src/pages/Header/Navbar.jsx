@@ -31,6 +31,9 @@ const Navbar = () => {
       <li>
         <NavLink to="/contact">Contact</NavLink>
       </li>
+      <li>
+        <NavLink to="/blog">Blog</NavLink>
+      </li>
       
 
       {user && (
@@ -135,7 +138,7 @@ const Navbar = () => {
             />
             <button
               onClick={handleSignOut}
-              className="bg-[#935EEF] cursor-pointer hover:bg-[#a884e7] text-white px-4 py-2 rounded-md"
+              className="bg-[#22A3D1] cursor-pointer hover:bg-[#0b5b78] text-white px-4 py-2 rounded-md"
             >
               SignOut
             </button>

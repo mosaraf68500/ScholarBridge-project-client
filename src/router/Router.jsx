@@ -35,6 +35,7 @@ import Payment from "../Payment/Payment";
 import AllApplyedScholarship from "../pages/UserDashBoard/AllApplyedScholarship/AllApplyedScholarship";
 import AboutUs from "../pages/AboutUs/AboutUs";
 import Contact from "../pages/Contact/Contact";
+import Blogs from "../pages/Blogs/Blogs";
 // import RoleBasedRoute from "../Private/RoleBasedRoute"; // ✅ newly added
 
 export const router = createBrowserRouter([
@@ -74,6 +75,10 @@ export const router = createBrowserRouter([
       {
         path:"about",
         Component:AboutUs
+      },
+      {
+        path:"blog",
+        Component:Blogs
       },
        {
         path:"contact",

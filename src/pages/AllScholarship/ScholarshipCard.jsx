@@ -49,14 +49,7 @@ const ScholarshipCard = ({ scholar }) => {
         </h2>
 
         <ul className="space-y-2 text-gray-700 text-sm">
-          {/* <li className="flex items-center gap-2">
-            <FaBook className="text-[#22A3D1]" />
-            <span><strong>Scholarship:</strong> {scholarshipCategory}</span>
-          </li> */}
-          {/* <li className="flex items-center gap-2">
-            <FaMapMarkerAlt className="text-[#22A3D1]" />
-            <span><strong>Location:</strong> {universityCity}, {universityCountry}</span>
-          </li> */}
+          
           <li className="flex items-center gap-2">
             <FaCalendarAlt className="text-[#22A3D1]" />
             <span><strong>Deadline:</strong> {applicationDeadline}</span>
@@ -81,7 +74,7 @@ const ScholarshipCard = ({ scholar }) => {
         <div className="mt-5">
           <Link
             to={`/details/${_id}`}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2 bg-[#22A3D1] hover:bg-[#1b8bb8] text-white font-medium rounded-lg transition duration-200"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2 bg-[#22A3D1] hover:bg-[#1b8bb8] text-white font-medium rounded-lg w-full transition duration-200"
           >
             <Info className="w-4 h-4" />
             Details
