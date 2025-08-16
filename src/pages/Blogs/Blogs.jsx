@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Calendar, MessageSquare } from "lucide-react";
 import { motion } from "framer-motion";
+import { Link } from "react-router";
 
 const blogData = [
   {
@@ -145,7 +146,6 @@ const blogData = [
   },
 ];
 
-
 const Blogs = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const blogsPerPage = 6;
@@ -157,78 +157,133 @@ const Blogs = () => {
   const totalPages = Math.ceil(blogData.length / blogsPerPage);
 
   return (
-    <section className="max-w-7xl mx-auto px-6 py-16">
-      {/* Section Heading */}
-      <motion.h2
-        className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        Latest Blogs
-      </motion.h2>
-
-      {/* Blog Cards */}
-      <div className="grid md:grid-cols-3 gap-8">
-        {currentBlogs.map((blog, index) => (
-          <motion.div
-            key={blog.id}
-            className="bg-white shadow-md rounded-2xl overflow-hidden hover:shadow-2xl transition duration-300"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            whileHover={{ scale: 1.03 }}
-          >
-            {/* Blog Image */}
-            <div className="overflow-hidden">
-              <img
-                src={blog.image}
-                alt={blog.title}
-                className="w-full h-65 object-cover transform hover:scale-110 transition duration-500"
-              />
+    <div>
+      <section>
+        {/* Hero Section */}
+        <section
+          className="relative bg-cover bg-center bg-no-repeat h-[60vh] flex items-center justify-center"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f')",
+          }}
+        >
+          <div className="absolute inset-0 bg-black/50"></div>
+          <div className="relative text-center text-white z-10 px-6">
+            <h1 className="text-3xl md:text-5xl font-extrabold tracking-wide mb-4">
+              Blogs
+            </h1>
+            <div className="flex justify-center items-center space-x-2 text-lg">
+              <Link
+                to="/"
+                className="hover:underline hover:text-[#0AB99D] transition"
+              >
+                Home
+              </Link>
+              <span>||</span>
+              <Link to="" className="text-[#0AB99D] font-semibold">
+               Blog
+              </Link>
             </div>
+          </div>
+        </section>
+      </section>
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        {/* Section Heading */}
+        <motion.h2
+          className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          Latest Blogs
+        </motion.h2>
 
-            {/* Blog Content */}
-            <div className="p-5">
-              <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
-                <span className="flex items-center gap-1">
-                  <Calendar className="w-4 h-4 text-[#22A3D1]" /> {blog.date}
-                </span>
-                <span className="flex items-center gap-1">
-                  <MessageSquare className="w-4 h-4 text-[#22A3D1]" />{" "}
-                  {blog.comments} Comments
-                </span>
+        {/* Blog Cards */}
+        <div className="grid md:grid-cols-3 gap-8">
+          {currentBlogs.map((blog, index) => (
+            <motion.div
+              key={blog.id}
+              className="bg-white shadow-md rounded-2xl overflow-hidden hover:shadow-2xl transition duration-300"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ scale: 1.03 }}
+            >
+              {/* Blog Image */}
+              <div className="overflow-hidden">
+                <img
+                  src={blog.image}
+                  alt={blog.title}
+                  className="w-full h-65 object-cover transform hover:scale-110 transition duration-500"
+                />
               </div>
 
-              <h3 className="text-lg font-semibold text-gray-800 mb-4 line-clamp-2">
-                {blog.title}
-              </h3>
+              {/* Blog Content */}
+              <div className="p-5">
+                <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
+                  <span className="flex items-center gap-1">
+                    <Calendar className="w-4 h-4 text-[#22A3D1]" /> {blog.date}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <MessageSquare className="w-4 h-4 text-[#22A3D1]" />{" "}
+                    {blog.comments} Comments
+                  </span>
+                </div>
 
-              <button className="bg-[#22A3D1] text-white px-4 py-2 rounded-lg hover:bg-[#1b8bb8] transition font-medium">
-                Read More →
-              </button>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+                <h3 className="text-lg font-semibold text-gray-800 mb-4 line-clamp-2">
+                  {blog.title}
+                </h3>
 
-      {/* Pagination */}
-      <div className="flex justify-center items-center mt-12 gap-2">
-        {Array.from({ length: totalPages }, (_, index) => (
-          <button
-            key={index + 1}
-            onClick={() => setCurrentPage(index + 1)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition ${
-              currentPage === index + 1
-                ? "bg-[#22A3D1] text-white shadow-md"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-            }`}
-          >
-            {index + 1}
-          </button>
-        ))}
-      </div>
-    </section>
+                <button className="bg-[#22A3D1] text-white px-4 py-2 rounded-lg hover:bg-[#1b8bb8] transition font-medium">
+                  Read More →
+                </button>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Pagination */}
+        <div className="flex justify-center items-center mt-12 gap-2">
+          {Array.from({ length: totalPages }, (_, index) => (
+            <button
+              key={index + 1}
+              onClick={() => setCurrentPage(index + 1)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition ${
+                currentPage === index + 1
+                  ? "bg-[#22A3D1] text-white shadow-md"
+                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+              }`}
+            >
+              {index + 1}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        {/* Newsletter Section */}
+        <div className="bg-[#0AB99D] grid grid-cols-1 md:grid-cols-2 justify-center items-center py-12 text-center text-white">
+          <div>
+            <h2 className="text-2xl md:text-4xl font-semibold mb-3">
+              Join Our Newsletter
+            </h2>
+            <p className="mb-6 text-white/80">
+              Subscribe to our newsletter to get the latest updates & news.
+            </p>
+          </div>
+          <div className="flex justify-center">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              className="px-4 py-4 bg-white rounded-l-lg w-72 text-gray-900 focus:outline-none"
+            />
+            <button className="text-white bg-black px-6 py-2 rounded-r-lg hover:bg-gray-800 transition">
+              Subscribe Now
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 };
 

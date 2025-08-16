@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import React from "react";
 import { Link } from "react-router";
+import { motion } from "framer-motion";
 
 const AboutUs = () => {
   const courses = [
@@ -85,7 +86,12 @@ const AboutUs = () => {
         }}
       >
         <div className="absolute inset-0 bg-black/50"></div>
-        <div className="relative text-center text-white z-10 px-6">
+        <motion.div
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="relative text-center text-white z-10 px-6"
+        >
           <h1 className="text-3xl md:text-5xl font-extrabold tracking-wide mb-4">
             ABOUT US
           </h1>
@@ -101,13 +107,19 @@ const AboutUs = () => {
               About Us
             </Link>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* About Section */}
       <section className="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12 items-center">
         {/* Left Images */}
-        <div className="flex justify-center items-center gap-6">
+        <motion.div
+          initial={{ x: -100, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
+          className="flex justify-center items-center gap-6"
+        >
           <div className="flex flex-col gap-6">
             <img
               src="https://images.pexels.com/photos/4143791/pexels-photo-4143791.jpeg"
@@ -125,10 +137,15 @@ const AboutUs = () => {
             alt="student3"
             className="rounded-[50%] w-56 h-72 object-cover shadow-2xl border-4 border-[#0AB99D]"
           />
-        </div>
+        </motion.div>
 
         {/* Right Content */}
-        <div>
+        <motion.div
+          initial={{ x: 100, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
+        >
           <p className="text-sm font-medium text-[#0AB99D] uppercase tracking-wider mb-2">
             ABOUT US
           </p>
@@ -144,9 +161,12 @@ const AboutUs = () => {
           {/* Features */}
           <div className="space-y-4">
             <div className="flex items-start gap-4">
-              <div className="bg-[#0AB99D] text-white p-3 rounded-lg shadow-md">
+              <motion.div
+                whileHover={{ scale: 1.2, rotate: 10 }}
+                className="bg-[#0AB99D] text-white p-3 rounded-lg shadow-md"
+              >
                 <Monitor size={20} />
-              </div>
+              </motion.div>
               <div>
                 <h4 className="text-lg font-semibold">Sharing A Screen</h4>
                 <p className="text-gray-600 text-sm">
@@ -157,9 +177,12 @@ const AboutUs = () => {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="bg-[#0AB99D] text-white p-3 rounded-lg shadow-md">
+              <motion.div
+                whileHover={{ scale: 1.2, rotate: -10 }}
+                className="bg-[#0AB99D] text-white p-3 rounded-lg shadow-md"
+              >
                 <Presentation size={20} />
-              </div>
+              </motion.div>
               <div>
                 <h4 className="text-lg font-semibold">Presenter Control</h4>
                 <p className="text-gray-600 text-sm">
@@ -171,11 +194,14 @@ const AboutUs = () => {
           </div>
 
           <div className="mt-6">
-            <button className="bg-[#0AB99D] hover:bg-[#08a18b] text-white font-semibold px-6 py-3 rounded-lg shadow-lg transition">
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              className="bg-[#0AB99D] hover:bg-[#08a18b] text-white font-semibold px-6 py-3 rounded-lg shadow-lg transition"
+            >
               Admission Open →
-            </button>
+            </motion.button>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Stats Section */}
@@ -187,19 +213,26 @@ const AboutUs = () => {
             { icon: ThumbsUp, value: "97%", label: "Satisfaction Rate" },
             { icon: GraduationCap, value: "102k+", label: "Student Community" },
           ].map((stat, idx) => (
-            <div
+            <motion.div
               key={idx}
+              whileHover={{ scale: 1.1 }}
               className="bg-[#0AB99D] text-white rounded-lg p-6 flex flex-col items-center shadow-lg"
             >
               <stat.icon size={32} />
               <h3 className="text-2xl font-bold mt-2">{stat.value}</h3>
               <p className="text-sm">{stat.label}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
 
         {/* Testimonial */}
-        <div className="max-w-5xl mx-auto text-center px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 80 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
+          className="max-w-5xl mx-auto text-center px-6"
+        >
           <p className="uppercase text-[#0AB99D] text-sm font-semibold mb-2">
             Testimonial
           </p>
@@ -236,16 +269,7 @@ const AboutUs = () => {
               </div>
             </div>
           </div>
-
-          <div className="flex justify-center gap-4 mt-8">
-            <button className="bg-[#0AB99D] text-white p-3 rounded shadow hover:bg-[#08a18b] transition">
-              ←
-            </button>
-            <button className="bg-[#0AB99D] text-white p-3 rounded shadow hover:bg-[#08a18b] transition">
-              →
-            </button>
-          </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Courses Section */}
@@ -257,9 +281,10 @@ const AboutUs = () => {
           </h2>
           <div className="flex flex-wrap justify-center gap-6">
             {courses.map((course) => (
-              <div
+              <motion.div
                 key={course.id}
-                className="bg-white text-gray-800 shadow-lg rounded-xl w-80 overflow-hidden hover:shadow-2xl transform hover:scale-105 transition duration-300"
+                whileHover={{ scale: 1.05 }}
+                className="bg-white text-gray-800 shadow-lg rounded-xl w-80 overflow-hidden hover:shadow-2xl transition duration-300"
               >
                 <img
                   src={course.image}
@@ -284,12 +309,15 @@ const AboutUs = () => {
                     </span>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
-          <button className="mt-10 bg-[#0AB99D] text-white px-6 py-2 rounded-lg hover:bg-[#08a18b] transition">
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            className="mt-10 bg-[#0AB99D] text-white px-6 py-2 rounded-lg hover:bg-[#08a18b] transition"
+          >
             Load More Courses →
-          </button>
+          </motion.button>
         </div>
 
         {/* Instructors Section */}
@@ -299,9 +327,10 @@ const AboutUs = () => {
           </h2>
           <div className="flex flex-wrap justify-center gap-8">
             {instructors.map((inst) => (
-              <div
+              <motion.div
                 key={inst.id}
-                className="bg-white text-gray-900 rounded-xl shadow-lg w-56 overflow-hidden hover:scale-105 transform transition duration-300"
+                whileHover={{ y: -10, scale: 1.05 }}
+                className="bg-white text-gray-900 rounded-xl shadow-lg w-56 overflow-hidden"
               >
                 <img
                   src={inst.img}
@@ -310,15 +339,21 @@ const AboutUs = () => {
                 />
                 <div className="p-4 text-center bg-[#0E2A46] text-white">
                   <h3 className="font-semibold">{inst.name}</h3>
-                  <p className="text-gray-500 text-sm">{inst.role}</p>
+                  <p className="text-gray-400 text-sm">{inst.role}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
 
         {/* Newsletter Section */}
-        <div className="bg-[#0AB99D] grid grid-cols-1 md:grid-cols-2 justify-center items-center py-12 text-center text-white">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
+          className="bg-[#0AB99D] grid grid-cols-1 md:grid-cols-2 justify-center items-center py-12 text-center text-white"
+        >
           <div>
             <h2 className="text-2xl md:text-4xl font-semibold mb-3">
               Join Our Newsletter
@@ -337,7 +372,7 @@ const AboutUs = () => {
               Subscribe Now
             </button>
           </div>
-        </div>
+        </motion.div>
       </section>
     </div>
   );
