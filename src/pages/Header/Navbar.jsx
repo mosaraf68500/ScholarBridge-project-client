@@ -23,11 +23,15 @@ const Navbar = () => {
         <NavLink to="/">Home</NavLink>
       </li>
       <li>
+        <NavLink to="/about">About Us</NavLink>
+      </li>
+      <li>
         <NavLink to="/allScholarship">All Scholarship</NavLink>
       </li>
       <li>
-        <NavLink to="/about">About Us</NavLink>
+        <NavLink to="/contact">Contact</NavLink>
       </li>
+      
 
       {user && (
         <>
