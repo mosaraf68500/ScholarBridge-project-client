@@ -17,7 +17,7 @@ const ScholarshipBanner = () => {
       {/* Text content */}
       <div className="text-center lg:text-left flex-1">
         <h2 className="text-2xl lg:text-3xl font-bold text-gray-900">
-          Win a <span className="text-blue-800">€10,000 Scholarship!</span>
+          Win a <span className="text-[#22A3D1]">€10,000 Scholarship!</span>
         </h2>
         <p className="text-gray-700 mt-2 text-sm lg:text-md">
           Embark on your journey with the Studyportals Scholarship! We're giving away a total of 20,000 euros to help you achieve your dream of studying abroad.

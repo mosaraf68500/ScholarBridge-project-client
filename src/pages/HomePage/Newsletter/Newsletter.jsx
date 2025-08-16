@@ -37,14 +37,14 @@ const Newsletter = () => {
             <input
               type="email"
               placeholder="Enter your email"
-              className="px-4 py-3 w-full sm:w-[300px] rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="px-4 py-3 w-full sm:w-[300px] rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#22A3D1]"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
             />
             <button
               type="submit"
-              className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded"
+              className="bg-[#22A3D1] hover:bg-[#056e95] cursor-pointer text-white px-6 py-3 rounded"
             >
               Subscribe
             </button>

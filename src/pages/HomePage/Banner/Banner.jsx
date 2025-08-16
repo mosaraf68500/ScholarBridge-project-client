@@ -58,7 +58,7 @@ const Banner = () => {
                 <p className="mt-2 md:mt-4 text-sm md:text-base lg:text-lg">
                   {slide.description}
                 </p>
-                <button className="mt-4 px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-md">
+                <button className="mt-4 px-4 py-2 bg-[#22A3D1] hover:bg-[#1387b1] text-white rounded-md">
                   {slide.buttonText}
                 </button>
               </div>

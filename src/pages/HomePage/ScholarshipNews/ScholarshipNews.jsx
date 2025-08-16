@@ -61,14 +61,14 @@ const ScholarshipNews = () => {
             className="bg-[#f1f5f9] p-6 rounded-lg hover:shadow-lg transition cursor-pointer"
             onClick={() => setSelectedTip(tip)}
           >
-            <h3 className="text-xl font-semibold text-green-600 mb-2">{tip.title}</h3>
+            <h3 className="text-xl font-semibold text-[#22A3D1] mb-2">{tip.title}</h3>
             <p className="text-gray-700">{tip.shortDesc}</p>
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 setSelectedTip(tip);
               }}
-              className="mt-3 text-sm text-green-700 hover:underline"
+              className="mt-3 text-sm text-[#22A3D1] hover:underline"
             >
               Read more →
             </button>
@@ -86,7 +86,7 @@ const ScholarshipNews = () => {
             className="bg-white rounded-lg max-w-lg p-6 relative"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-2xl font-bold mb-4 text-green-700">{selectedTip.title}</h3>
+            <h3 className="text-2xl font-bold mb-4 text-[#22A3D1]">{selectedTip.title}</h3>
             <p className="text-gray-800 mb-6">{selectedTip.fullDesc}</p>
             <button
               onClick={() => setSelectedTip(null)}
@@ -97,7 +97,7 @@ const ScholarshipNews = () => {
             </button>
             <button
               onClick={() => setSelectedTip(null)}
-              className="mt-4 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded"
+              className="mt-4 px-4 py-2 bg-[#22A3D1] hover:bg-[#1281a9] text-white rounded"
             >
               Close
             </button>

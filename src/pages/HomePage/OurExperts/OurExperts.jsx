@@ -44,7 +44,7 @@ const OurExperts = () => {
                 className="w-24 h-24 mx-auto rounded-full border-2 border-green-500 object-cover mb-4"
               />
               <h3 className="text-xl font-semibold text-gray-800">{expert.name}</h3>
-              <p className="text-sm text-green-600 mb-2 italic">{expert.title}</p>
+              <p className="text-sm text-[#22A3D1] mb-2 italic">{expert.title}</p>
               <p className="text-gray-600 text-sm">{expert.bio}</p>
             </div>
           ))}

@@ -51,7 +51,7 @@ const SuccessStories = () => {
                 <img
                   src={story.image}
                   alt={story.name}
-                  className="w-20 h-20 rounded-full mb-4 object-cover border-2 border-green-500"
+                  className="w-20 h-20 rounded-full mb-4 object-cover border-2 border-[#22A3D1]"
                 />
                 <h3 className="text-xl font-semibold text-gray-800">
                   {story.name}
