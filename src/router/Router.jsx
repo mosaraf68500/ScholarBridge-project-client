@@ -33,6 +33,7 @@ import AdminRoute from "../Private/AdminRoute";
 import RoleBasedRoute from "../pages/DashBoard/RoleBasedRoute";
 import Payment from "../Payment/Payment";
 import AllApplyedScholarship from "../pages/UserDashBoard/AllApplyedScholarship/AllApplyedScholarship";
+import AboutUs from "../pages/AboutUs/AboutUs";
 // import RoleBasedRoute from "../Private/RoleBasedRoute"; // ✅ newly added
 
 export const router = createBrowserRouter([
@@ -68,6 +69,10 @@ export const router = createBrowserRouter([
       {
         path: "header",
         Component: Header,
+      },
+      {
+        path:"about",
+        Component:AboutUs
       },
       {
         path: "register",
