@@ -11,6 +11,7 @@ import {
   FaClipboardList,
   FaUsersCog,
   FaStarHalfAlt,
+  FaArrowLeft,
 } from "react-icons/fa";
 
 import useUserRole from "../../Hooks/UseUserRole";
@@ -71,7 +72,7 @@ const DashboardLayout = () => {
               }
             >
               <FaHome />
-              Home
+              DashBoard Home
             </NavLink>
           </li>
 
@@ -101,13 +102,13 @@ const DashboardLayout = () => {
 
           <li>
             <NavLink
-              to="/dashboardLayout/reviews"
+              to="/"
               className={({ isActive }) =>
                 `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
               }
             >
-              <FaStar />
-              My Reviews
+              <FaArrowLeft />
+              Back To Home page
             </NavLink>
           </li>
 

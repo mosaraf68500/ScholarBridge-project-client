@@ -5,6 +5,7 @@ import ReviewModal from "./ReviewModal/ReviewModal";
 import { FaEye, FaEdit, FaTimesCircle, FaStar } from "react-icons/fa";
 import axios from "axios";
 import EditModal from "./EditModal";
+import { motion } from "framer-motion";
 
 const MyApplications = () => {
   const navigate = useNavigate();
@@ -17,7 +18,7 @@ const MyApplications = () => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [editApp, setEditApp] = useState(null);
 
-  // ✅ Load applications on mount
+  // ✅ Load applications
   useEffect(() => {
     setLoading(true);
     axios
@@ -25,33 +26,26 @@ const MyApplications = () => {
       .then((res) => {
         setApplications(res.data || []);
       })
-      .catch((err) => {
-        console.error("Error loading applications:", err);
+      .catch(() => {
         Swal.fire("Error", "Failed to load applications", "error");
       })
       .finally(() => setLoading(false));
   }, []);
 
-  // ✅ Navigate to details page
-  const handleDetails = (app) => {
-    navigate(`/details/${app._id}`);
-  };
+  const handleDetails = (app) => navigate(`/details/${app._id}`);
 
-  // ✅ Open edit modal
   const handleEdit = (app) => {
     if (app.status !== "pending") {
-      Swal.fire(
+      return Swal.fire(
         "Not Allowed",
         "Only pending applications can be edited.",
         "warning"
       );
-      return;
     }
     setEditApp(app);
     setShowEditModal(true);
   };
 
-  // ✅ Submit updated application
   const handleEditSubmit = (updatedData) => {
     axios
       .put(
@@ -66,20 +60,16 @@ const MyApplications = () => {
           )
         );
       })
-      .catch(() =>
-        Swal.fire("Error", "Failed to update application.", "error")
-      );
+      .catch(() => Swal.fire("Error", "Failed to update application.", "error"));
   };
 
-  // ✅ Cancel application
   const handleCancel = (app) => {
     if (app.status !== "pending") {
-      Swal.fire(
+      return Swal.fire(
         "Not Allowed",
         "Only pending applications can be cancelled.",
         "warning"
       );
-      return;
     }
 
     Swal.fire({
@@ -111,44 +101,46 @@ const MyApplications = () => {
     });
   };
 
-  // ✅ Open review modal
   const handleReview = (app) => {
     setSelectedApp(app);
     setShowModal(true);
   };
 
-  // ✅ Submit review to server (⭐️ Added)
   const handleReviewSubmit = (appId, reviewText) => {
     axios
-      .post(
-        `https://scholarship-budge-server.vercel.app/reviews`,
-        { review: reviewText }
-      )
-      .then(() => {
-        Swal.fire("Thank you!", "Review submitted successfully.", "success");
+      .post(`https://scholarship-budge-server.vercel.app/reviews`, {
+        review: reviewText,
       })
-      .catch(() => {
-        Swal.fire("Error", "Failed to submit review.", "error");
-      });
+      .then(() => Swal.fire("Thank you!", "Review submitted successfully.", "success"))
+      .catch(() => Swal.fire("Error", "Failed to submit review.", "error"));
   };
 
   return (
-    <div className="p-4">
-      <h2 className="text-xl font-bold mb-4">All Applications</h2>
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      className="p-6"
+    >
+      <h2 className="text-2xl font-bold mb-6 text-sky-700 border-b pb-2">
+        📑 My Applications
+      </h2>
 
       {loading ? (
-        <p className="text-center text-gray-600">Loading applications...</p>
+        <p className="text-center text-gray-600 animate-pulse">
+          Loading applications...
+        </p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full border border-gray-300 text-sm text-center">
-            <thead className="bg-gray-100">
+        <div className="overflow-x-auto shadow-lg rounded-lg">
+          <table className="w-full border border-gray-200 text-sm text-center bg-white rounded-lg overflow-hidden">
+            <thead className="bg-sky-100 text-sky-700">
               <tr>
-                <th className="border px-3 py-2">University Name</th>
-                <th className="border px-3 py-2">University Address</th>
-                <th className="border px-3 py-2">Subject Category</th>
-                <th className="border px-3 py-2">Applied Degree</th>
-                <th className="border px-3 py-2">Application Fees</th>
-                <th className="border px-3 py-2">Service Charge</th>
+                <th className="border px-3 py-2">University</th>
+                <th className="border px-3 py-2">Address</th>
+                <th className="border px-3 py-2">Category</th>
+                <th className="border px-3 py-2">Degree</th>
+                <th className="border px-3 py-2">Fees</th>
+                <th className="border px-3 py-2">Service</th>
                 <th className="border px-3 py-2">Status</th>
                 <th className="border px-3 py-2">Actions</th>
               </tr>
@@ -156,13 +148,19 @@ const MyApplications = () => {
             <tbody>
               {applications.length === 0 ? (
                 <tr>
-                  <td colSpan="9" className="py-4 text-gray-500">
+                  <td colSpan="9" className="py-6 text-gray-500 italic">
                     No applications found.
                   </td>
                 </tr>
               ) : (
-                applications.map((app) => (
-                  <tr key={app._id} className="hover:bg-gray-50">
+                applications.map((app, index) => (
+                  <motion.tr
+                    key={app._id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                    className="hover:bg-sky-50 transition-colors duration-300"
+                  >
                     <td className="border px-2 py-2">{app.university}</td>
                     <td className="border px-2 py-2">{app.address}</td>
                     <td className="border px-2 py-2">{app.subjectCategory}</td>
@@ -173,52 +171,64 @@ const MyApplications = () => {
                     <td className="border px-2 py-2">
                       {app.Service ? `$${app.Service}` : "N/A"}
                     </td>
-                    <td
-                      className={`border px-2 py-2 font-medium capitalize ${
-                        app.status === "rejected"
-                          ? "text-red-500"
-                          : app.status === "approved"
-                          ? "text-green-600"
-                          : app.status === "pending"
-                          ? "text-yellow-600"
-                          : "text-gray-700"
-                      }`}
-                    >
-                      {app.status}
+                    <td className="border px-2 py-2">
+                      <motion.span
+                        animate={
+                          app.status === "pending"
+                            ? { opacity: [0.6, 1, 0.6] }
+                            : {}
+                        }
+                        transition={{ repeat: Infinity, duration: 1.5 }}
+                        className={`px-3 py-1 rounded-full text-xs font-semibold capitalize ${
+                          app.status === "rejected"
+                            ? "bg-red-100 text-red-600"
+                            : app.status === "approved"
+                            ? "bg-green-100 text-green-600"
+                            : app.status === "pending"
+                            ? "bg-yellow-100 text-yellow-600"
+                            : "bg-gray-100 text-gray-600"
+                        }`}
+                      >
+                        {app.status}
+                      </motion.span>
                     </td>
                     <td className="border px-2 py-2">
                       <div className="flex justify-center gap-3">
-                        <button
+                        <motion.button
+                          whileHover={{ scale: 1.2 }}
                           onClick={() => handleDetails(app)}
                           className="text-blue-600 hover:text-blue-800"
                           title="Details"
                         >
                           <FaEye />
-                        </button>
-                        <button
+                        </motion.button>
+                        <motion.button
+                          whileHover={{ scale: 1.2 }}
                           onClick={() => handleEdit(app)}
                           className="text-yellow-500 hover:text-yellow-700"
                           title="Edit"
                         >
                           <FaEdit />
-                        </button>
-                        <button
+                        </motion.button>
+                        <motion.button
+                          whileHover={{ scale: 1.2 }}
                           onClick={() => handleCancel(app)}
                           className="text-red-600 hover:text-red-800"
                           title="Cancel"
                         >
                           <FaTimesCircle />
-                        </button>
-                        <button
+                        </motion.button>
+                        <motion.button
+                          whileHover={{ scale: 1.2 }}
                           onClick={() => handleReview(app)}
                           className="text-green-600 hover:text-green-800"
                           title="Add Review"
                         >
                           <FaStar />
-                        </button>
+                        </motion.button>
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))
               )}
             </tbody>
@@ -226,12 +236,11 @@ const MyApplications = () => {
         </div>
       )}
 
-      {/* ✅ Review Modal with onSubmitReview prop added */}
       <ReviewModal
         isOpen={showModal}
         onClose={() => setShowModal(false)}
         app={selectedApp}
-        onSubmitReview={handleReviewSubmit} // ⭐️ এই লাইনে ফাংশন পাঠানো হয়েছে
+        onSubmitReview={handleReviewSubmit}
       />
 
       <EditModal
@@ -240,7 +249,7 @@ const MyApplications = () => {
         app={editApp}
         onSubmit={handleEditSubmit}
       />
-    </div>
+    </motion.div>
   );
 };
 
