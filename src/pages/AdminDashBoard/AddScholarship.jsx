@@ -30,6 +30,8 @@ const AddScholarship = () => {
 
   const handleImageUpload = async (e) => {
     const image = e.target.files[0];
+    if (!image) return;
+
     const form = new FormData();
     form.append("image", image);
 
@@ -63,10 +65,7 @@ const AddScholarship = () => {
       });
     }
 
-    const payload = {
-      ...formData,
-      universityLogo: imageUrl,
-    };
+    const payload = { ...formData, universityLogo: imageUrl };
 
     try {
       await axios.post(
@@ -110,65 +109,46 @@ const AddScholarship = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-6 bg-white shadow rounded-xl mt-6">
-      <h2 className="text-2xl font-bold mb-6 text-center">
+    <div className="max-w-4xl mx-auto p-6 bg-white shadow-xl rounded-2xl mt-8 animate-fadeIn">
+      <h2 className="text-3xl font-bold mb-6 text-center text-[#22A3D1]">
         Add New Scholarship
       </h2>
+
       <form
         onSubmit={handleSubmit}
         className="grid grid-cols-1 md:grid-cols-2 gap-4"
       >
-        <input
-          type="text"
-          name="scholarshipName"
-          placeholder="Scholarship Name"
-          value={formData.scholarshipName}
-          onChange={handleChange}
-          className="input"
-          required
-        />
-        <input
-          type="text"
-          name="universityName"
-          placeholder="University Name"
-          value={formData.universityName}
-          onChange={handleChange}
-          className="input"
-          required
-        />
-        <input
-          type="text"
-          name="universityCountry"
-          placeholder="University Country"
-          value={formData.universityCountry}
-          onChange={handleChange}
-          className="input"
-          required
-        />
-        <input
-          type="text"
-          name="universityCity"
-          placeholder="University City"
-          value={formData.universityCity}
-          onChange={handleChange}
-          className="input"
-          required
-        />
-        <input
-          type="number"
-          name="universityRank"
-          placeholder="University World Rank"
-          value={formData.universityRank}
-          onChange={handleChange}
-          className="input"
-          required
-        />
+        {[
+          { name: "scholarshipName", placeholder: "Scholarship Name", type: "text" },
+          { name: "universityName", placeholder: "University Name", type: "text" },
+          { name: "universityCountry", placeholder: "University Country", type: "text" },
+          { name: "universityCity", placeholder: "University City", type: "text" },
+          { name: "universityRank", placeholder: "University World Rank", type: "number" },
+          { name: "tuitionFees", placeholder: "Tuition Fees (optional)", type: "number" },
+          { name: "applicationFees", placeholder: "Application Fees", type: "number" },
+          { name: "serviceCharge", placeholder: "Service Charge", type: "number" },
+          { name: "applicationDeadline", placeholder: "Application Deadline", type: "date" },
+          { name: "postDate", placeholder: "Post Date", type: "date" },
+          { name: "postedBy", placeholder: "Posted User Email", type: "email" },
+        ].map((input) => (
+          <input
+            key={input.name}
+            type={input.type}
+            name={input.name}
+            placeholder={input.placeholder}
+            value={formData[input.name]}
+            onChange={handleChange}
+            className="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#22A3D1] transition duration-200 shadow-sm"
+            required={input.name !== "tuitionFees"}
+          />
+        ))}
 
+        {/* Selects */}
         <select
           name="subjectCategory"
           value={formData.subjectCategory}
           onChange={handleChange}
-          className="input"
+          className="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#22A3D1] transition duration-200 shadow-sm"
           required
         >
           <option value="">Select Subject Category</option>
@@ -181,7 +161,7 @@ const AddScholarship = () => {
           name="scholarshipCategory"
           value={formData.scholarshipCategory}
           onChange={handleChange}
-          className="input"
+          className="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#22A3D1] transition duration-200 shadow-sm"
           required
         >
           <option value="">Select Scholarship Category</option>
@@ -194,7 +174,7 @@ const AddScholarship = () => {
           name="degree"
           value={formData.degree}
           onChange={handleChange}
-          className="input"
+          className="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#22A3D1] transition duration-200 shadow-sm"
           required
         >
           <option value="">Select Degree</option>
@@ -203,87 +183,49 @@ const AddScholarship = () => {
           <option value="Masters">Masters</option>
         </select>
 
-        <input
-          type="number"
-          name="tuitionFees"
-          placeholder="Tuition Fees (optional)"
-          value={formData.tuitionFees}
-          onChange={handleChange}
-          className="input"
-        />
-        <input
-          type="number"
-          name="applicationFees"
-          placeholder="Application Fees"
-          value={formData.applicationFees}
-          onChange={handleChange}
-          className="input"
-          required
-        />
-        <input
-          type="number"
-          name="serviceCharge"
-          placeholder="Service Charge"
-          value={formData.serviceCharge}
-          onChange={handleChange}
-          className="input"
-          required
-        />
-        <input
-          type="date"
-          name="applicationDeadline"
-          placeholder="Application Deadline"
-          value={formData.applicationDeadline}
-          onChange={handleChange}
-          className="input"
-          required
-        />
-        <input
-          type="date"
-          name="postDate"
-          placeholder="Post Date"
-          value={formData.postDate}
-          onChange={handleChange}
-          className="input"
-          required
-        />
-        <input
-          type="email"
-          name="postedBy"
-          placeholder="Posted User Email"
-          value={formData.postedBy}
-          onChange={handleChange}
-          className="input"
-          required
-        />
-
+        {/* Image Upload */}
         <div className="flex flex-col col-span-full">
           <label className="font-medium mb-1">University Logo/Image</label>
           <input
             type="file"
             accept="image/*"
             onChange={handleImageUpload}
-            className="file-input"
+            className="file-input border border-gray-300 rounded-lg px-3 py-2 shadow-sm"
           />
           {uploading && (
-            <p className="text-blue-500 text-sm mt-1">Uploading image...</p>
+            <p className="text-[#22A3D1] text-sm mt-1 animate-pulse">
+              Uploading image...
+            </p>
           )}
           {imageUrl && (
             <img
               src={imageUrl}
               alt="University"
-              className="mt-2 w-24 h-24 object-cover rounded"
+              className="mt-3 w-28 h-28 object-cover rounded-lg border shadow-md transition transform hover:scale-105"
             />
           )}
         </div>
 
         <button
           type="submit"
-          className="col-span-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded"
+          className="col-span-full bg-[#22A3D1] hover:bg-[#1b8bbd] text-white font-semibold py-3 rounded-xl transition duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
         >
           Add Scholarship
         </button>
       </form>
+
+      {/* Animations */}
+      <style>
+        {`
+          @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out forwards;
+          }
+        `}
+      </style>
     </div>
   );
 };
