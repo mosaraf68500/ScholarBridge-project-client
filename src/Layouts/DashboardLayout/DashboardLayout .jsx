@@ -15,6 +15,7 @@ import {
 } from "react-icons/fa";
 
 import useUserRole from "../../Hooks/UseUserRole";
+import { User } from "lucide-react";
 
 const DashboardLayout = () => {
   const { role, roleLoading } = useUserRole();
@@ -26,6 +27,7 @@ const DashboardLayout = () => {
   const isAdmin = role === "admin";
   const isModerator = role === "moderator";
   const isAdminOrModerator = isAdmin || isModerator;
+  const isUser = role === "user";
 
   return (
     <div className="drawer lg:drawer-open">
@@ -100,17 +102,21 @@ const DashboardLayout = () => {
             </NavLink>
           </li>
 
-          <li>
-            <NavLink
-              to="/"
-              className={({ isActive }) =>
-                `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
-              }
-            >
-              <FaArrowLeft />
-              Back To Home page
-            </NavLink>
-          </li>
+          {isUser && (
+            <>
+              <li>
+                <NavLink
+                  to="/"
+                  className={({ isActive }) =>
+                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+                  }
+                >
+                  <FaArrowLeft />
+                  Back To Home page
+                </NavLink>
+              </li>
+            </>
+          )}
 
           {/* Common for Admin and Moderator */}
           {!roleLoading && isAdminOrModerator && (
@@ -144,17 +150,7 @@ const DashboardLayout = () => {
           {/* Moderator Only */}
           {!roleLoading && isModerator && (
             <>
-              <li>
-                <NavLink
-                  to="/dashboardLayout/all-reviews"
-                  className={({ isActive }) =>
-                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
-                  }
-                >
-                  <FaStarHalfAlt />
-                  All Reviews
-                </NavLink>
-              </li>
+              
 
               <li>
                 <NavLink
@@ -165,6 +161,18 @@ const DashboardLayout = () => {
                 >
                   <FaClipboardList />
                   All Applied Scholarships
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink
+                  to="/"
+                  className={({ isActive }) =>
+                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
+                  }
+                >
+                  <FaArrowLeft />
+                  Back To Home page
                 </NavLink>
               </li>
             </>
@@ -196,28 +204,15 @@ const DashboardLayout = () => {
                   Manage Applications
                 </NavLink>
               </li>
-
               <li>
                 <NavLink
-                  to="/dashboardLayout/manage-users"
+                  to="/"
                   className={({ isActive }) =>
                     `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
                   }
                 >
-                  <FaUsersCog />
-                  Manage Users
-                </NavLink>
-              </li>
-
-              <li>
-                <NavLink
-                  to="/dashboardLayout/manage-reviews"
-                  className={({ isActive }) =>
-                    `${baseLinkClasses} ${isActive ? activeLinkClasses : ""}`
-                  }
-                >
-                  <FaStarHalfAlt />
-                  Manage Reviews
+                  <FaArrowLeft />
+                  Back To Home page
                 </NavLink>
               </li>
             </>
