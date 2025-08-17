@@ -1,7 +1,6 @@
 import React, { useContext, useState } from "react";
 import rigistetionLottie from "../assets/lottie/registerLottie.json";
 import Lottie from "lottie-react";
-import { GiOpenBook } from "react-icons/gi";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContex } from "../Contex/AuthContex";
 import Swal from "sweetalert2";
@@ -10,6 +9,7 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { GraduationCap } from "lucide-react";
 import useAxios from "../Hooks/useAxios";
 import { updateProfile } from "firebase/auth";
+import { motion } from "framer-motion";
 
 const Register = () => {
   const { createUser } = useContext(AuthContex);
@@ -91,116 +91,123 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-base-200 flex items-center justify-center px-4 pt-8">
-      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-5 gap-8 justify-center">
-        {/* Lottie Animation */}
-        <div className="lg:col-span-3">
-          <div className="z-10 text-gray-800">
-            <h1 className="text-2xl lg:text-4xl font-bold mb-2">
-              Join Us Today!
-            </h1>
-            <p className="text-sm lg:text-base">
-              Create your account and step into a world filled with endless
-              possibilities.
-            </p>
-          </div>
-          <div className="z-0 mt-10">
+    <div className="min-h-screen bg-gradient-to-br from-[#f0f4ff] via-[#f9fbff] to-[#eef5ff] flex items-center justify-center px-4 pt-8">
+      <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-5 gap-10 items-center">
+        {/* Left Side (Lottie + Text) */}
+        <motion.div
+          initial={{ opacity: 0, x: -60 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="lg:col-span-3"
+        >
+          <h1 className="text-2xl lg:text-4xl font-bold text-gray-800 mb-4">
+            Join Us Today!
+          </h1>
+          <p className="text-gray-600 text-sm lg:text-md max-w-md">
+            Create your account and step into a world filled with endless
+            possibilities. Let’s build your future together.
+          </p>
+          <div className="mt-6">
             <Lottie
-              style={{ width: "100%", maxWidth: "400px" }}
+              style={{ width: "100%", maxWidth: "420px" }}
               animationData={rigistetionLottie}
-              loop={true}
+              loop
             />
           </div>
-        </div>
+        </motion.div>
 
-        {/* Register Form */}
-        <div className="card bg-base-100 w-full shadow-2xl col-span-2">
-          <div className="card-body">
-            <div className="text-start mb-4">
-              <div className="flex justify-center items-center gap-2 mb-2">
-                <GraduationCap
-                  size={18}
-                  lg:size={28}
-                  className="h-8 w-8 text-primary"
-                />
-                <Link to="/" className="text-xl text-gray-700 font-bold">
-                  ScholarBridge
-                </Link>
-              </div>
-              <h1 className="text-xl font-bold text-center">Sign Up</h1>
+        {/* Right Side (Form) */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="card bg-white shadow-2xl col-span-2 rounded-2xl p-6 lg:p-8"
+        >
+          <div className="text-center mb-6">
+            <div className="flex justify-center items-center gap-2 mb-3">
+              <GraduationCap className="h-8 w-8 text-[#22A3D1]" />
+              <Link to="/" className="text-2xl font-bold text-gray-800">
+                ScholarBridge
+              </Link>
             </div>
-
-            <form onSubmit={handeRegistetionForm}>
-              <fieldset className="space-y-3">
-                <div>
-                  <label className="label font-semibold">Name</label>
-                  <input
-                    name="name"
-                    type="text"
-                    className="input w-full border border-[#935EEF] rounded-lg p-3"
-                    placeholder="Name"
-                  />
-                </div>
-                <div>
-                  <label className="label font-semibold">Email</label>
-                  <input
-                    name="email"
-                    type="email"
-                    className="input w-full border border-[#935EEF] rounded-lg p-3"
-                    placeholder="Email"
-                  />
-                </div>
-                <div>
-                  <label className="label font-semibold">Photo URL</label>
-                  <input
-                    name="photo"
-                    type="text"
-                    className="input w-full border border-[#935EEF] rounded-lg p-3"
-                    placeholder="Photo URL"
-                  />
-                </div>
-                <div className="space-y-1 text-sm">
-                  <label htmlFor="password" className="block font-semibold">
-                    Password
-                  </label>
-                  <div className="relative">
-                    <input
-                      type={showPassword ? "text" : "password"}
-                      name="password"
-                      id="password"
-                      placeholder="Enter your password"
-                      required
-                      className="w-full px-4 py-3 rounded-md bg-white border border-[#935EEF]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute top-3 right-3 text-gray-600"
-                    >
-                      {showPassword ? (
-                        <FaEyeSlash size={20} className="text-[#935EEF]" />
-                      ) : (
-                        <FaEye size={20} className="text-[#935EEF]" />
-                      )}
-                    </button>
-                  </div>
-                  {passwordError && (
-                    <p className="text-red-500 text-sm mt-1">
-                      {passwordError}
-                    </p>
-                  )}
-                </div>
-                <button className="btn w-full mt-2 bg-[#935EEF] hover:bg-[#9476c7] text-white border-none rounded-lg">
-                  Register
-                </button>
-              </fieldset>
-            </form>
-            <SocialLogin />
-            <div>
-              <p>Already have an account?<Link className="text-blue-500 underline" to="/login">Login</Link></p>
-            </div>
+            <h2 className="text-xl font-semibold text-gray-700">
+              Create Your Account
+            </h2>
           </div>
-        </div>
+
+          <form onSubmit={handeRegistetionForm} className="space-y-2">
+            <div>
+              <label className="label font-semibold">Name</label>
+              <input
+                name="name"
+                type="text"
+                required
+                className="input w-full border border-[#22A3D1] rounded-lg p-3 focus:ring-2 focus:ring-[#22A3D1] outline-none"
+                placeholder="Your Name"
+              />
+            </div>
+            <div>
+              <label className="label font-semibold">Email</label>
+              <input
+                name="email"
+                type="email"
+                required
+                className="input w-full border border-[#22A3D1] rounded-lg p-3 focus:ring-2 focus:ring-[#22A3D1] outline-none"
+                placeholder="Your Email"
+              />
+            </div>
+            <div>
+              <label className="label font-semibold">Photo URL</label>
+              <input
+                name="photo"
+                type="text"
+                className="input w-full border border-[#22A3D1] rounded-lg p-3 focus:ring-2 focus:ring-[#22A3D1] outline-none"
+                placeholder="Photo URL"
+              />
+            </div>
+            <div>
+              <label className="label font-semibold">Password</label>
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  required
+                  className="w-full px-4 py-3 rounded-lg bg-white border border-[#22A3D1] focus:ring-2 focus:ring-[#22A3D1] outline-none"
+                  placeholder="Enter your password"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute top-3 right-3 text-gray-600"
+                >
+                  {showPassword ? (
+                    <FaEyeSlash size={20} className="text-[#22A3D1]" />
+                  ) : (
+                    <FaEye size={20} className="text-[#22A3D1]" />
+                  )}
+                </button>
+              </div>
+              {passwordError && (
+                <p className="text-red-500 text-sm mt-1">{passwordError}</p>
+              )}
+            </div>
+
+            <button className="btn w-full mt-3 bg-[#22A3D1] hover:bg-[#1c8bb8] text-white border-none rounded-lg py-3 font-semibold text-lg transition-all duration-300">
+              Register
+            </button>
+          </form>
+
+          <div className="mt-4">
+            <SocialLogin />
+          </div>
+
+          <p className="text-center  text-gray-600">
+            Already have an account?{" "}
+            <Link to="/login" className="text-[#22A3D1] font-medium underline">
+              Login
+            </Link>
+          </p>
+        </motion.div>
       </div>
     </div>
   );
