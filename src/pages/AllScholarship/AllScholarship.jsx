@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { useLoaderData } from "react-router";
 import ScholarshipCard from "./ScholarshipCard";
 import { motion } from "framer-motion";
@@ -7,11 +7,13 @@ const AllScholarship = () => {
   const scholarships = useLoaderData();
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredData, setFilteredData] = useState(scholarships || []);
+  const [sortOrder, setSortOrder] = useState("");
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
 
+  // Handle search
   const handleSearch = () => {
     if (!searchTerm.trim()) {
       setFilteredData(scholarships);
@@ -31,28 +33,54 @@ const AllScholarship = () => {
     setCurrentPage(1);
   };
 
+  // Handle sorting by price
+  const sortedData = useMemo(() => {
+    if (!sortOrder) return filteredData;
+    const copy = [...filteredData];
+    if (sortOrder === "asc") {
+      return copy.sort((a, b) => (a.tuitionFees || 0) - (b.tuitionFees || 0));
+    }
+    if (sortOrder === "desc") {
+      return copy.sort((a, b) => (b.tuitionFees || 0) - (a.tuitionFees || 0));
+    }
+    return copy;
+  }, [filteredData, sortOrder]);
+
+  // Pagination logic
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentItems = filteredData.slice(indexOfFirstItem, indexOfLastItem);
-  const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+  const currentItems = sortedData.slice(indexOfFirstItem, indexOfLastItem);
+  const totalPages = Math.ceil(sortedData.length / itemsPerPage);
 
   return (
     <div className="w-full max-w-7xl mx-auto p-6 space-y-8">
-      {/* Search Box */}
+      {/* Search + Sorting */}
       <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-        <input
-          type="text"
-          placeholder="Search by scholarship, university or degree"
-          className="w-full sm:w-96 px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A3D1] shadow-sm transition hover:scale-105"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-        <button
-          onClick={handleSearch}
-          className="px-6 py-3 bg-[#22A3D1] text-white rounded-lg hover:bg-[#1b8bb8] shadow-md transition font-medium"
+        <div className="flex w-full sm:w-auto">
+          <input
+            type="text"
+            placeholder="Search by scholarship, university or degree"
+            className="flex-1 px-4 py-3 border rounded-l-lg focus:outline-none focus:ring-2 focus:ring-[#22A3D1] shadow-sm transition"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <button
+            onClick={handleSearch}
+            className="px-6 py-3 bg-[#22A3D1] text-white rounded-r-lg hover:bg-[#1b8bb8] shadow-md transition font-medium"
+          >
+            Search
+          </button>
+        </div>
+
+        <select
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value)}
+          className="px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A3D1] shadow-sm transition"
         >
-          Search
-        </button>
+          <option value="">Sort by Tuition Fee</option>
+          <option value="asc">Price: Low to High</option>
+          <option value="desc">Price: High to Low</option>
+        </select>
       </div>
 
       {/* Scholarships Grid */}
@@ -62,7 +90,7 @@ const AllScholarship = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
       >
-        {Array.isArray(currentItems) && currentItems.length > 0 ? (
+        {currentItems.length > 0 ? (
           currentItems.map((scholar, index) => (
             <motion.div
               key={scholar._id || index}

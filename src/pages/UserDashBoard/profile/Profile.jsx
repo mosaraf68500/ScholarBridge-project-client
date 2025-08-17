@@ -50,16 +50,50 @@ const Profile = () => {
           {user?.email || "No Email"}
         </motion.p>
 
+        {/* Phone */}
+        {user?.phone && (
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.6 }}
+            className="text-gray-600 mt-1"
+          >
+            📞 {user.phone}
+          </motion.p>
+        )}
+
+        {/* Address */}
+        {user?.address && (
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.7 }}
+            className="text-gray-600 mt-1"
+          >
+            🏠 {user.address}
+          </motion.p>
+        )}
+
         {/* Role Badge */}
         {user?.role && user?.role !== "user" && (
           <motion.span
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, delay: 0.7 }}
+            transition={{ duration: 0.4, delay: 0.8 }}
             className="mt-3 inline-block bg-sky-100 text-sky-700 px-4 py-1 rounded-full text-sm font-medium shadow-sm"
           >
             🎖 Role: {user.role}
           </motion.span>
+        )}
+      </div>
+
+      {/* Extra Info Section */}
+      <div className="mt-6 border-t pt-4 text-left">
+        {user?.additionalInfo && (
+          <div className="text-gray-700">
+            <h3 className="font-semibold text-sky-700 mb-2">Additional Info:</h3>
+            <p>{user.additionalInfo}</p>
+          </div>
         )}
       </div>
     </motion.div>
