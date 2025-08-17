@@ -6,22 +6,20 @@ ScholarBridge is a comprehensive scholarship management system that connects stu
 
 ## Live URL
 
-[https://eduscholar-demo.vercel.app](https://eduscholar-demo.vercel.app)
+[https://assignment-12-7e17d.web.app/](https://assignment-12-7e17d.web.app/)
 
 ## Key Features
 
 ### For Students
 - **Scholarship Discovery**: Browse and search thousands of scholarship opportunities
 - **Advanced Filtering**: Filter by university, degree, subject category, and funding type
-- **Application Management**: Track application status and manage submissions
-- **Review System**: Rate and review scholarships to help other students
+- **Application Management**: Track application status and manage submission
 - **Profile Management**: Maintain comprehensive student profiles
 - **Payment Integration**: Secure payment processing for application fees
 
 ### For Moderators
 - **Scholarship Management**: Add, edit, and manage scholarship listings
 - **Application Oversight**: Review and provide feedback on applications
-- **Review Moderation**: Monitor and manage user reviews
 - **Analytics Dashboard**: Track scholarship performance and statistics
 
 ### For Administrators
